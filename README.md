@@ -10,6 +10,8 @@ S, Down -> Down Arrow
 D, Right -> Right Arrow
 
 ## Controlls (Controller) 🎮
+Note: I haven't tested if it works yet, and you might need a mouse to navigate the menus.
+
 Left Stick Up -> Up Arrow
 Left Stick Left -> Left Arrow
 Left Stick Down -> Down Arrow

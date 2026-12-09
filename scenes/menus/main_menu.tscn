@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://8lowqwmtir4w"]
 
+[ext_resource type="Texture2D" uid="uid://b6w3o3gk21obi" path="res://assets/images/background.png" id="1_ovrgc"]
+[ext_resource type="Script" uid="uid://dsjll7qnmf8k6" path="res://scripts/main_menu_buttons.gd" id="1_xqga4"]
+
 [node name="Node2D" type="Node2D" unique_id=644270018]
 
 [node name="backgroundTexture" type="TextureRect" parent="." unique_id=1605720507]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("1_ovrgc")
 
 [node name="gameTitleLabel" type="Label" parent="." unique_id=1747648523]
 offset_left = 2.0
@@ -22,6 +27,7 @@ offset_right = 810.0
 offset_bottom = 236.0
 theme_override_font_sizes/font_size = 50
 text = "Play"
+script = ExtResource("1_xqga4")
 
 [node name="Button2" type="Button" parent="." unique_id=786507274]
 offset_left = 424.0
@@ -38,6 +44,7 @@ offset_right = 810.0
 offset_bottom = 460.0
 theme_override_font_sizes/font_size = 50
 text = "Credits"
+script = ExtResource("1_xqga4")
 
 [node name="buttonspacingmeasure" type="Button" parent="." unique_id=752026903]
 visible = false
@@ -47,3 +54,6 @@ offset_right = 369.0
 offset_bottom = 440.0
 theme_override_font_sizes/font_size = 1
 text = "Play"
+
+[connection signal="pressed" from="playButton" to="playButton" method="_on_playbutton_pressed"]
+[connection signal="pressed" from="creditsButton" to="creditsButton" method="_on_credits_button_pressed"]

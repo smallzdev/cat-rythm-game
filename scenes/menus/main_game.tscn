@@ -15,3 +15,12 @@ script = ExtResource("2_bmr0k")
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1913580797]
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="statsLabel" type="Label" parent="." unique_id=325993242]
+unique_name_in_owner = true
+offset_left = 19.0
+offset_top = 13.0
+offset_right = 119.0
+offset_bottom = 62.0
+text = "SCORE:
+HIGH SCORE:"
