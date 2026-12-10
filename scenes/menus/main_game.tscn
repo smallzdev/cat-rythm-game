@@ -3,18 +3,54 @@
 [ext_resource type="Script" uid="uid://d0fr01rjb6jtp" path="res://scripts/main_game.gd" id="1_cnsl8"]
 [ext_resource type="AudioStream" uid="uid://cn3ujimbs881h" path="res://assets/music/bitbeat.wav" id="1_k7bwd"]
 [ext_resource type="Script" uid="uid://bmghothxpn45n" path="res://scripts/conductor_bit_beat.gd" id="2_bmr0k"]
+[ext_resource type="Texture2D" uid="uid://db13cof0u8wpe" path="res://assets/cats/orange-cat.png" id="4_jrelu"]
+[ext_resource type="Texture2D" uid="uid://cnggd5l0ulc1g" path="res://assets/images/maingamebackground.png" id="4_ofu2t"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_stm8k"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"1",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"2",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"3",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_jrelu")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [node name="Node2D" type="Node2D" unique_id=143215298]
 script = ExtResource("1_cnsl8")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1913580797]
+z_index = -1
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("4_ofu2t")
 
 [node name="conductorBitBeat" type="AudioStreamPlayer" parent="." unique_id=1794482844]
 stream = ExtResource("1_k7bwd")
 autoplay = true
 script = ExtResource("2_bmr0k")
-
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1913580797]
-offset_right = 40.0
-offset_bottom = 40.0
 
 [node name="statsLabel" type="Label" parent="." unique_id=325993242]
 unique_name_in_owner = true
@@ -24,3 +60,19 @@ offset_right = 119.0
 offset_bottom = 62.0
 text = "SCORE:
 HIGH SCORE:"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=949074165]
+texture_filter = 1
+position = Vector2(1025, 439.00003)
+scale = Vector2(12, 12)
+sprite_frames = SubResource("SpriteFrames_stm8k")
+animation = &"idle"
+
+[node name="hitLabel" type="Label" parent="." unique_id=2063614920]
+unique_name_in_owner = true
+offset_left = 1040.0
+offset_top = 162.0
+offset_right = 1145.0
+offset_bottom = 234.0
+theme_override_font_sizes/font_size = 52
+text = "Test"

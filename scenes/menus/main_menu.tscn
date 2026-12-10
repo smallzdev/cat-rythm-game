@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b6w3o3gk21obi" path="res://assets/images/background.png" id="1_ovrgc"]
 [ext_resource type="Script" uid="uid://dsjll7qnmf8k6" path="res://scripts/main_menu_buttons.gd" id="1_xqga4"]
+[ext_resource type="Texture2D" uid="uid://db13cof0u8wpe" path="res://assets/cats/orange-cat.png" id="3_2o76q"]
 
 [node name="Node2D" type="Node2D" unique_id=644270018]
 
@@ -35,7 +36,7 @@ offset_top = 271.0
 offset_right = 810.0
 offset_bottom = 348.0
 theme_override_font_sizes/font_size = 50
-text = "Coming soon"
+text = "Settings"
 
 [node name="creditsButton" type="Button" parent="." unique_id=552018250]
 offset_left = 424.0
@@ -54,6 +55,12 @@ offset_right = 369.0
 offset_bottom = 440.0
 theme_override_font_sizes/font_size = 1
 text = "Play"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=721685661]
+texture_filter = 1
+position = Vector2(109, 420)
+scale = Vector2(6, 6)
+texture = ExtResource("3_2o76q")
 
 [connection signal="pressed" from="playButton" to="playButton" method="_on_playbutton_pressed"]
 [connection signal="pressed" from="creditsButton" to="creditsButton" method="_on_credits_button_pressed"]
