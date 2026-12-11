@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bmghothxpn45n" path="res://scripts/conductor_bit_beat.gd" id="2_bmr0k"]
 [ext_resource type="Texture2D" uid="uid://db13cof0u8wpe" path="res://assets/cats/orange-cat.png" id="4_jrelu"]
 [ext_resource type="Texture2D" uid="uid://cnggd5l0ulc1g" path="res://assets/images/maingamebackground.png" id="4_ofu2t"]
+[ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scenes/menus/back_button.gd" id="6_5swvr"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_stm8k"]
 animations = [{
@@ -70,9 +71,22 @@ animation = &"idle"
 
 [node name="hitLabel" type="Label" parent="." unique_id=2063614920]
 unique_name_in_owner = true
-offset_left = 1040.0
-offset_top = 162.0
-offset_right = 1145.0
-offset_bottom = 234.0
+offset_left = 886.0
+offset_top = 229.0
+offset_right = 1179.0
+offset_bottom = 301.0
 theme_override_font_sizes/font_size = 52
-text = "Test"
+text = "N/A"
+horizontal_alignment = 1
+
+[node name="backButton" type="Button" parent="." unique_id=220688714]
+unique_name_in_owner = true
+offset_left = 1133.0
+offset_top = 12.0
+offset_right = 1262.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 31
+text = "Back"
+script = ExtResource("6_5swvr")
+
+[connection signal="pressed" from="backButton" to="backButton" method="_on_canceldeletion_pressed"]

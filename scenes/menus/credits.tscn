@@ -1,3 +1,80 @@
 [gd_scene format=3 uid="uid://0fqsxtsfjsrv"]
 
+[ext_resource type="Texture2D" uid="uid://bofsxy1h4wmpl" path="res://assets/images/othermenubackground.png" id="1_cu0al"]
+[ext_resource type="Script" uid="uid://dsjll7qnmf8k6" path="res://scripts/main_menu_buttons.gd" id="2_iiqlc"]
+[ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scenes/menus/back_button.gd" id="3_b2mra"]
+
 [node name="Node2D" type="Node2D" unique_id=577765531]
+
+[node name="backgroundTexture" type="TextureRect" parent="." unique_id=584123313]
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("1_cu0al")
+
+[node name="creditsTitle" type="Label" parent="." unique_id=362675722]
+offset_left = 2.0
+offset_top = 11.0
+offset_right = 1284.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 49
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="creditsDescription" type="Label" parent="." unique_id=736343805]
+offset_left = 6.0
+offset_top = 84.0
+offset_right = 1288.0
+offset_bottom = 152.0
+theme_override_font_sizes/font_size = 23
+text = "Smallz's Cat Rythm Game is made by smallz... obviously.
+
+Anyways, I'm @smallzdev on github so yeah! Click the button bellow
+to visit my github!
+
+What did I make??? I made everything from scripts, to art. Except for 
+the fonts that I found on google fonts. I also followed a Hackclub
+ tutorial found at shredder.hackclub.com for the first part of making this game :)"
+horizontal_alignment = 1
+
+[node name="playButton" type="Button" parent="." unique_id=1188065627]
+offset_left = 282.0
+offset_top = 432.0
+offset_right = 496.0
+offset_bottom = 487.0
+theme_override_font_sizes/font_size = 34
+text = "Github"
+script = ExtResource("2_iiqlc")
+
+[node name="playButton2" type="Button" parent="." unique_id=767540446]
+offset_left = 520.0
+offset_top = 432.0
+offset_right = 734.0
+offset_bottom = 487.0
+theme_override_font_sizes/font_size = 34
+text = "Font"
+script = ExtResource("2_iiqlc")
+
+[node name="playButton3" type="Button" parent="." unique_id=939151047]
+offset_left = 757.0
+offset_top = 432.0
+offset_right = 971.0
+offset_bottom = 487.0
+theme_override_font_sizes/font_size = 34
+text = "Tutorial"
+script = ExtResource("2_iiqlc")
+
+[node name="backButton" type="Button" parent="." unique_id=220168219]
+unique_name_in_owner = true
+offset_left = 34.0
+offset_top = 23.0
+offset_right = 163.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 31
+text = "Back"
+script = ExtResource("3_b2mra")
+
+[connection signal="pressed" from="playButton" to="playButton" method="_on_playbutton_pressed"]
+[connection signal="pressed" from="playButton2" to="playButton2" method="_on_playbutton_pressed"]
+[connection signal="pressed" from="playButton3" to="playButton3" method="_on_playbutton_pressed"]
+[connection signal="pressed" from="backButton" to="backButton" method="_on_canceldeletion_pressed"]

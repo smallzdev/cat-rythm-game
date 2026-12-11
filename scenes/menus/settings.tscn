@@ -1,3 +1,118 @@
 [gd_scene format=3 uid="uid://dy0k3631htfdk"]
 
+[ext_resource type="Texture2D" uid="uid://bofsxy1h4wmpl" path="res://assets/images/othermenubackground.png" id="1_del6v"]
+[ext_resource type="Script" uid="uid://w7w17h2wkfmr" path="res://scenes/menus/confirmdeletion.gd" id="2_erjg3"]
+[ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scenes/menus/back_button.gd" id="3_e7wif"]
+[ext_resource type="Script" uid="uid://dh75i2skyuef2" path="res://scenes/menus/reset_button.gd" id="4_g2810"]
+[ext_resource type="Script" uid="uid://bxlfe2uuj06wj" path="res://scenes/menus/volume.gd" id="4_swl1s"]
+
 [node name="Node2D" type="Node2D" unique_id=1801572196]
+
+[node name="backgroundTexture" type="TextureRect" parent="." unique_id=1955196333]
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("1_del6v")
+
+[node name="gameTitleLabel" type="Label" parent="." unique_id=1725337910]
+offset_left = 2.0
+offset_top = 11.0
+offset_right = 1284.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 49
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="confirmPannel" type="Panel" parent="." unique_id=1534992406]
+unique_name_in_owner = true
+visible = false
+offset_left = 303.0
+offset_top = 156.0
+offset_right = 986.0
+offset_bottom = 465.0
+mouse_filter = 2
+
+[node name="gameTitleLabel" type="Label" parent="confirmPannel" unique_id=656032186]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 11.0
+offset_right = 684.0
+offset_bottom = 62.0
+theme_override_font_sizes/font_size = 33
+text = "Confirm Deletion?"
+horizontal_alignment = 1
+
+[node name="yapyapText" type="Label" parent="confirmPannel" unique_id=143202733]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 62.0
+offset_right = 683.0
+offset_bottom = 137.0
+text = "Warning: This will reset your high score, and any other data you have. It will be like
+starting back at the begging again. Please click 'confirm' to procceed with the deletion,
+and 'cancel' to cancel the deletion. If you're not sure, please click 'cancel'."
+horizontal_alignment = 1
+
+[node name="cancelDelete" type="Button" parent="confirmPannel" unique_id=60932761]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 187.0
+offset_right = 257.0
+offset_bottom = 239.0
+theme_override_font_sizes/font_size = 31
+text = "Cancel"
+script = ExtResource("2_erjg3")
+
+[node name="confirmDelete" type="Button" parent="confirmPannel" unique_id=1165745588]
+layout_mode = 0
+offset_left = 427.0
+offset_top = 185.0
+offset_right = 556.0
+offset_bottom = 237.0
+theme_override_font_sizes/font_size = 31
+text = "Confirm"
+script = ExtResource("2_erjg3")
+
+[node name="backButton" type="Button" parent="." unique_id=1769062522]
+unique_name_in_owner = true
+offset_left = 34.0
+offset_top = 23.0
+offset_right = 163.0
+offset_bottom = 75.0
+theme_override_font_sizes/font_size = 31
+text = "Back"
+script = ExtResource("3_e7wif")
+
+[node name="volumeLabel" type="Label" parent="." unique_id=1197926554]
+unique_name_in_owner = true
+offset_left = 315.0
+offset_top = 129.0
+offset_right = 542.0
+offset_bottom = 176.0
+theme_override_font_sizes/font_size = 34
+text = "Volume: Error"
+
+[node name="volumeSlider" type="HSlider" parent="." unique_id=278774498]
+unique_name_in_owner = true
+offset_left = 589.0
+offset_top = 143.0
+offset_right = 936.0
+offset_bottom = 170.0
+max_value = 1.5
+step = 0.001
+script = ExtResource("4_swl1s")
+
+[node name="resetButton" type="Button" parent="." unique_id=1822699477]
+offset_left = 533.0
+offset_top = 525.0
+offset_right = 750.0
+offset_bottom = 570.0
+theme_override_font_sizes/font_size = 27
+text = "RESET ALL DATA"
+script = ExtResource("4_g2810")
+
+[connection signal="pressed" from="confirmPannel/cancelDelete" to="confirmPannel/cancelDelete" method="_on_canceldeletion_pressed"]
+[connection signal="pressed" from="confirmPannel/confirmDelete" to="confirmPannel/confirmDelete" method="_on_confirmdelete_pressed"]
+[connection signal="pressed" from="backButton" to="backButton" method="_on_canceldeletion_pressed"]
+[connection signal="value_changed" from="volumeSlider" to="volumeSlider" method="_on_volume_changed"]
+[connection signal="pressed" from="resetButton" to="resetButton" method="_on_resetbutton_pressed"]

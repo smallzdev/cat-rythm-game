@@ -24,9 +24,6 @@ var score = 0
 func _process(delta: float) -> void:
 	queue_redraw()
 	
-func _ready() -> void:
-	hitLabel.visible = false
-	
 	for i in 4:
 		var lane = notes[i]
 		while not lane.is_empty():
@@ -89,9 +86,13 @@ func _handle_note_press(lane: int) -> void:
 	elif beatTimeCheckThing < 0.25 and beatTimeCheckThing > 0.1:
 		lane_notes.pop_front()
 		score += 2
+		hitLabel.text = "Good"
+		hitLabel.visible = true
 	elif beatTimeCheckThing < 0.1:
 		lane_notes.pop_front()
 		score += 3
+		hitLabel.text = "Perfect!"
+		hitLabel.visible = true
 	# subtracts score to prevent people spamming inputs
 	else:
 		score -= 2
