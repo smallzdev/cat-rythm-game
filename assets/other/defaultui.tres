@@ -1,0 +1,43 @@
+[gd_resource type="Theme" format=3 uid="uid://brre377cdyd15"]
+
+[ext_resource type="FontFile" uid="uid://rui08eb4wcfa" path="res://assets/other/Squiggle-Script-Regular.ttf" id="1_w0hm4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ng0o5"]
+bg_color = Color(0.8205792, 0.5859989, 0.79803574, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_imvie"]
+bg_color = Color(0.76414084, 0.48932105, 0.73761547, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lm8n6"]
+bg_color = Color(0.87611026, 0.70619196, 0.85677296, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v4co7"]
+bg_color = Color(0.7647059, 0.49019608, 0.7411765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d8rlf"]
+bg_color = Color(0.7647059, 0.49019608, 0.7411765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d8vgy"]
+bg_color = Color(0.7647059, 0.49019608, 0.7411765, 1)
+
+[resource]
+Button/font_sizes/font_size = 42
+Button/fonts/font = ExtResource("1_w0hm4")
+Button/styles/hover = SubResource("StyleBoxFlat_ng0o5")
+Button/styles/normal = SubResource("StyleBoxFlat_imvie")
+Button/styles/pressed = SubResource("StyleBoxFlat_lm8n6")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_v4co7")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_d8rlf")
+HSlider/styles/slider = SubResource("StyleBoxFlat_d8vgy")

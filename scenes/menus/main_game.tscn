@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://db13cof0u8wpe" path="res://assets/cats/orange-cat.png" id="4_jrelu"]
 [ext_resource type="Texture2D" uid="uid://cnggd5l0ulc1g" path="res://assets/images/maingamebackground.png" id="4_ofu2t"]
 [ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scenes/menus/back_button.gd" id="6_5swvr"]
+[ext_resource type="Theme" uid="uid://brre377cdyd15" path="res://assets/other/defaultui.tres" id="6_15psp"]
+[ext_resource type="FontFile" uid="uid://rui08eb4wcfa" path="res://assets/other/Squiggle-Script-Regular.ttf" id="6_iwt2b"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_stm8k"]
 animations = [{
@@ -75,7 +77,8 @@ offset_left = 886.0
 offset_top = 229.0
 offset_right = 1179.0
 offset_bottom = 301.0
-theme_override_font_sizes/font_size = 52
+theme_override_fonts/font = ExtResource("6_iwt2b")
+theme_override_font_sizes/font_size = 70
 text = "N/A"
 horizontal_alignment = 1
 
@@ -85,7 +88,9 @@ offset_left = 1133.0
 offset_top = 12.0
 offset_right = 1262.0
 offset_bottom = 64.0
-theme_override_font_sizes/font_size = 31
+theme = ExtResource("6_15psp")
+theme_override_fonts/font = ExtResource("6_iwt2b")
+theme_override_font_sizes/font_size = 42
 text = "Back"
 script = ExtResource("6_5swvr")
 

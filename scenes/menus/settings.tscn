@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bofsxy1h4wmpl" path="res://assets/images/othermenubackground.png" id="1_del6v"]
 [ext_resource type="Script" uid="uid://w7w17h2wkfmr" path="res://scenes/menus/confirmdeletion.gd" id="2_erjg3"]
+[ext_resource type="FontFile" uid="uid://rui08eb4wcfa" path="res://assets/other/Squiggle-Script-Regular.ttf" id="2_v4co7"]
+[ext_resource type="Theme" uid="uid://brre377cdyd15" path="res://assets/other/defaultui.tres" id="3_d8vgy"]
 [ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scenes/menus/back_button.gd" id="3_e7wif"]
 [ext_resource type="Script" uid="uid://dh75i2skyuef2" path="res://scenes/menus/reset_button.gd" id="4_g2810"]
 [ext_resource type="Script" uid="uid://bxlfe2uuj06wj" path="res://scenes/menus/volume.gd" id="4_swl1s"]
@@ -19,7 +21,8 @@ offset_left = 2.0
 offset_top = 11.0
 offset_right = 1284.0
 offset_bottom = 62.0
-theme_override_font_sizes/font_size = 49
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 70
 text = "Settings"
 horizontal_alignment = 1
 
@@ -79,7 +82,9 @@ offset_left = 34.0
 offset_top = 23.0
 offset_right = 163.0
 offset_bottom = 75.0
-theme_override_font_sizes/font_size = 31
+theme = ExtResource("3_d8vgy")
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 42
 text = "Back"
 script = ExtResource("3_e7wif")
 
@@ -89,25 +94,29 @@ offset_left = 315.0
 offset_top = 129.0
 offset_right = 542.0
 offset_bottom = 176.0
-theme_override_font_sizes/font_size = 34
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 38
 text = "Volume: Error"
 
 [node name="volumeSlider" type="HSlider" parent="." unique_id=278774498]
 unique_name_in_owner = true
-offset_left = 589.0
-offset_top = 143.0
-offset_right = 936.0
-offset_bottom = 170.0
+offset_left = 585.0
+offset_top = 137.0
+offset_right = 932.0
+offset_bottom = 164.0
+theme = ExtResource("3_d8vgy")
 max_value = 1.0
 step = 0.1
 script = ExtResource("4_swl1s")
 
 [node name="resetButton" type="Button" parent="." unique_id=1822699477]
-offset_left = 533.0
+offset_left = 486.0
 offset_top = 525.0
-offset_right = 750.0
+offset_right = 794.0
 offset_bottom = 570.0
-theme_override_font_sizes/font_size = 27
+theme = ExtResource("3_d8vgy")
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 42
 text = "RESET ALL DATA"
 script = ExtResource("4_g2810")
 

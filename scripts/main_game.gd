@@ -30,6 +30,7 @@ func _process(delta: float) -> void:
 			var note = lane[0]
 			if note < $conductorBitBeat.beat - 0.5:
 				lane.pop_front()
+				hitLabel.text = "Miss :("
 			else:
 				break
 	# updates both high score and score.
@@ -82,18 +83,16 @@ func _handle_note_press(lane: int) -> void:
 		lane_notes.pop_front()
 		score += 1
 		hitLabel.text = "Okay.."
-		hitLabel.visible = true
 	elif beatTimeCheckThing < 0.25 and beatTimeCheckThing > 0.1:
 		lane_notes.pop_front()
 		score += 2
 		hitLabel.text = "Good"
-		hitLabel.visible = true
 	elif beatTimeCheckThing < 0.1:
 		lane_notes.pop_front()
 		score += 3
 		hitLabel.text = "Perfect!"
-		hitLabel.visible = true
 	# subtracts score to prevent people spamming inputs
 	else:
 		score -= 2
+		hitLabel.text = "Bad"
 	
