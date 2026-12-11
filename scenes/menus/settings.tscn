@@ -98,8 +98,8 @@ offset_left = 589.0
 offset_top = 143.0
 offset_right = 936.0
 offset_bottom = 170.0
-max_value = 1.5
-step = 0.001
+max_value = 1.0
+step = 0.1
 script = ExtResource("4_swl1s")
 
 [node name="resetButton" type="Button" parent="." unique_id=1822699477]

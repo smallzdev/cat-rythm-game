@@ -13,6 +13,6 @@ func _on_confirmdelete_pressed() -> void:
 	Global.highScore = 0
 	confirmPannel.visible = false
 	# audio reset back to normal, and updates visuals
-	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), 0.0)
-	var getVolume = AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Master"))
-	volumeLabel.text = "Volume: " + str(round(getVolume))
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Master"), 0.1)
+	var getVolume = AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Master"))
+	volumeLabel.text = "Volume: " + str(int(round(getVolume * 100))) + "%"
