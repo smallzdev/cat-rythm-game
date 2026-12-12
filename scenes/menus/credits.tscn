@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://rui08eb4wcfa" path="res://assets/other/Squiggle-Script-Regular.ttf" id="2_44wmd"]
 [ext_resource type="Theme" uid="uid://brre377cdyd15" path="res://assets/other/defaultui.tres" id="2_yrcfj"]
 [ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scenes/menus/back_button.gd" id="3_b2mra"]
+[ext_resource type="Script" uid="uid://bof3sp83h61wi" path="res://scenes/menus/credits_buttons.gd" id="4_44wmd"]
 
 [node name="Node2D" type="Node2D" unique_id=577765531]
 
@@ -49,6 +50,7 @@ theme = ExtResource("2_yrcfj")
 theme_override_fonts/font = ExtResource("2_44wmd")
 theme_override_font_sizes/font_size = 42
 text = "Github"
+script = ExtResource("4_44wmd")
 
 [node name="fontButton" type="Button" parent="." unique_id=767540446]
 offset_left = 520.0
@@ -59,6 +61,7 @@ theme = ExtResource("2_yrcfj")
 theme_override_fonts/font = ExtResource("2_44wmd")
 theme_override_font_sizes/font_size = 42
 text = "Font"
+script = ExtResource("4_44wmd")
 
 [node name="tutorialButton" type="Button" parent="." unique_id=939151047]
 offset_left = 757.0
@@ -68,7 +71,8 @@ offset_bottom = 487.0
 theme = ExtResource("2_yrcfj")
 theme_override_fonts/font = ExtResource("2_44wmd")
 theme_override_font_sizes/font_size = 42
-text = "Tutorial"
+text = "Portfolio"
+script = ExtResource("4_44wmd")
 
 [node name="backButton" type="Button" parent="." unique_id=220168219]
 unique_name_in_owner = true
@@ -82,4 +86,7 @@ theme_override_font_sizes/font_size = 42
 text = "Back"
 script = ExtResource("3_b2mra")
 
+[connection signal="pressed" from="githubButton" to="githubButton" method="_on_github_button_pressed"]
+[connection signal="pressed" from="fontButton" to="fontButton" method="_on_font_button_pressed"]
+[connection signal="pressed" from="tutorialButton" to="tutorialButton" method="_on_tutorial_button_pressed"]
 [connection signal="pressed" from="backButton" to="backButton" method="_on_canceldeletion_pressed"]

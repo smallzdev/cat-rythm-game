@@ -31,6 +31,15 @@ bg_color = Color(0.7647059, 0.49019608, 0.7411765, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d8vgy"]
 bg_color = Color(0.7647059, 0.49019608, 0.7411765, 1)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
 
 [resource]
 Button/font_sizes/font_size = 42

@@ -28,7 +28,6 @@ horizontal_alignment = 1
 
 [node name="confirmPannel" type="Panel" parent="." unique_id=1534992406]
 unique_name_in_owner = true
-visible = false
 offset_left = 303.0
 offset_top = 156.0
 offset_right = 986.0
@@ -41,7 +40,8 @@ offset_left = 2.0
 offset_top = 11.0
 offset_right = 684.0
 offset_bottom = 62.0
-theme_override_font_sizes/font_size = 33
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 50
 text = "Confirm Deletion?"
 horizontal_alignment = 1
 
@@ -51,6 +51,8 @@ offset_left = 1.0
 offset_top = 62.0
 offset_right = 683.0
 offset_bottom = 137.0
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 19
 text = "Warning: This will reset your high score, and any other data you have. It will be like
 starting back at the begging again. Please click 'confirm' to procceed with the deletion,
 and 'cancel' to cancel the deletion. If you're not sure, please click 'cancel'."
@@ -62,7 +64,8 @@ offset_left = 128.0
 offset_top = 187.0
 offset_right = 257.0
 offset_bottom = 239.0
-theme_override_font_sizes/font_size = 31
+theme = ExtResource("3_d8vgy")
+theme_override_font_sizes/font_size = 42
 text = "Cancel"
 script = ExtResource("2_erjg3")
 
@@ -72,7 +75,8 @@ offset_left = 427.0
 offset_top = 185.0
 offset_right = 556.0
 offset_bottom = 237.0
-theme_override_font_sizes/font_size = 31
+theme = ExtResource("3_d8vgy")
+theme_override_font_sizes/font_size = 38
 text = "Confirm"
 script = ExtResource("2_erjg3")
 
