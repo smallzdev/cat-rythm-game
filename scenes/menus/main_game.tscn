@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://xb7v866wkw2v" path="res://assets/images/GradeBackgrounds/yellowgrade.png" id="11_5dg03"]
 [ext_resource type="Texture2D" uid="uid://c0qjx8p0cd2p2" path="res://assets/images/GradeBackgrounds/orangegrade.png" id="12_duxr6"]
 [ext_resource type="Texture2D" uid="uid://40t7yto4h3su" path="res://assets/images/GradeBackgrounds/redbackground.png" id="13_835ov"]
+[ext_resource type="Script" uid="uid://nac717edqere" path="res://scripts/finish_pannel_buttons.gd" id="14_w2tlr"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_stm8k"]
 animations = [{
@@ -46,7 +47,7 @@ animations = [{
 }]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j3pc0"]
-bg_color = Color(0.7647059, 0.49019608, 0.7411765, 1)
+bg_color = Color(0.5254902, 0.5921569, 0.8039216, 1)
 border_width_left = 5
 border_width_top = 5
 border_width_right = 5
@@ -156,14 +157,16 @@ theme_override_font_sizes/font_size = 42
 text = "Back"
 script = ExtResource("6_5swvr")
 
-[node name="Panel" type="Panel" parent="." unique_id=895859357]
+[node name="songCompletedPannel" type="Panel" parent="." unique_id=895859357]
+unique_name_in_owner = true
+visible = false
 offset_left = 149.0
 offset_top = 109.0
 offset_right = 1157.0
 offset_bottom = 606.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_j3pc0")
 
-[node name="titleLabel" type="Label" parent="Panel" unique_id=114144971]
+[node name="titleLabel" type="Label" parent="songCompletedPannel" unique_id=114144971]
 layout_mode = 0
 offset_top = 8.0
 offset_right = 1005.0
@@ -173,14 +176,14 @@ theme_override_font_sizes/font_size = 70
 text = "Song Completed!"
 horizontal_alignment = 1
 
-[node name="gradeBackground" type="AnimatedSprite2D" parent="Panel" unique_id=1571288729]
+[node name="gradeBackground" type="AnimatedSprite2D" parent="songCompletedPannel" unique_id=1571288729]
 unique_name_in_owner = true
-position = Vector2(126.999985, 176.99997)
+position = Vector2(105, 148)
 scale = Vector2(0.07, 0.07)
 sprite_frames = SubResource("SpriteFrames_udkci")
 animation = &"A"
 
-[node name="gradeText" type="Label" parent="Panel/gradeBackground" unique_id=1101213636]
+[node name="gradeText" type="Label" parent="songCompletedPannel/gradeBackground" unique_id=1101213636]
 unique_name_in_owner = true
 offset_left = -957.1429
 offset_top = -899.9996
@@ -191,5 +194,96 @@ theme_override_font_sizes/font_size = 1500
 text = "A"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="gradeDescLabel" type="Label" parent="songCompletedPannel" unique_id=795414877]
+layout_mode = 0
+offset_left = 71.0
+offset_top = 47.0
+offset_right = 141.0
+offset_bottom = 76.0
+theme_override_fonts/font = ExtResource("6_iwt2b")
+theme_override_font_sizes/font_size = 28
+text = "Grade:"
+
+[node name="songCompletedYap" type="Label" parent="songCompletedPannel" unique_id=317012079]
+layout_mode = 0
+offset_left = 213.0
+offset_top = 97.0
+offset_right = 1152.0
+offset_bottom = 158.0
+theme_override_fonts/font = ExtResource("6_iwt2b")
+theme_override_font_sizes/font_size = 28
+text = "Congrats! You have finished this song. Thanks for playing Smallz's
+Cat Rythm Game :D"
+
+[node name="homeButton" type="Button" parent="songCompletedPannel" unique_id=1311994208]
+layout_mode = 0
+offset_left = 414.0
+offset_top = 392.0
+offset_right = 608.0
+offset_bottom = 446.0
+theme = ExtResource("6_15psp")
+theme_override_font_sizes/font_size = 54
+text = "Home"
+script = ExtResource("14_w2tlr")
+
+[node name="replayButton" type="Button" parent="songCompletedPannel" unique_id=1506704623]
+layout_mode = 0
+offset_left = 189.0
+offset_top = 392.0
+offset_right = 383.0
+offset_bottom = 446.0
+theme = ExtResource("6_15psp")
+theme_override_font_sizes/font_size = 54
+text = "Replay"
+script = ExtResource("14_w2tlr")
+
+[node name="songeditButton" type="Button" parent="songCompletedPannel" unique_id=4257541]
+layout_mode = 0
+offset_left = 642.0
+offset_top = 392.0
+offset_right = 836.0
+offset_bottom = 446.0
+theme = ExtResource("6_15psp")
+theme_override_font_sizes/font_size = 54
+text = "Songs"
+script = ExtResource("14_w2tlr")
+
+[node name="scoreLabel" type="Label" parent="songCompletedPannel" unique_id=421816237]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 19.0
+offset_top = 250.0
+offset_right = 262.0
+offset_bottom = 287.0
+theme_override_fonts/font = ExtResource("6_iwt2b")
+theme_override_font_sizes/font_size = 37
+text = "Song Score: N/A"
+
+[node name="HSLabel" type="Label" parent="songCompletedPannel" unique_id=199747500]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 30.0
+offset_top = 281.0
+offset_right = 262.0
+offset_bottom = 318.0
+theme_override_fonts/font = ExtResource("6_iwt2b")
+theme_override_font_sizes/font_size = 37
+text = "High Score: N/A"
+
+[node name="songNameLabel" type="Label" parent="songCompletedPannel" unique_id=1429459626]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 30.0
+offset_top = 310.0
+offset_right = 263.0
+offset_bottom = 347.0
+theme_override_fonts/font = ExtResource("6_iwt2b")
+theme_override_font_sizes/font_size = 37
+text = "Song Name: N/A"
 
 [connection signal="pressed" from="backButton" to="backButton" method="_on_canceldeletion_pressed"]
+[connection signal="pressed" from="songCompletedPannel/homeButton" to="songCompletedPannel/homeButton" method="_on_home_button_pressed"]
+[connection signal="pressed" from="songCompletedPannel/replayButton" to="songCompletedPannel/replayButton" method="_on_replay_button_pressed"]
+[connection signal="pressed" from="songCompletedPannel/songeditButton" to="songCompletedPannel/songeditButton" method="_on_songedit_button_pressed"]

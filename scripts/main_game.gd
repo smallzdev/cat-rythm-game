@@ -6,10 +6,10 @@ extends Node2D
 # to make it easier to add more songs. THis will do for
 # now obviously.
 var notes = [
-	[2, 7, 11, 12, 16, 25, 29, 32, 39, 43, 49, 70, 75, 82, 85],
-	[3, 8, 10, 12, 22, 23, 28, 30, 35, 37, 43, 47, 60, 77, 66, 72],
-	[4, 9, 11, 15, 17, 21, 24, 27, 29, 33, 42, 52, 68, 73, 78, 87, 89],
-	[5, 10, 13, 16, 20, 22, 36, 42, 45, 46, 64, 72, 80, 81, 82, 92]
+	[2, 7, 11, 12, 16, 25, 29, 32, 39, 43, 49, 70, 75, 82, 85, 94, 97, 105, 115, 117, 125, 126, 127, 131, 141, 151, 155],
+	[3, 8, 10, 12, 22, 23, 28, 30, 35, 37, 43, 47, 60, 66, 72, 75, 77, 86, 94, 99, 108, 114, 119, 127, 134, 140, 149],
+	[4, 9, 11, 15, 17, 21, 24, 27, 29, 33, 42, 52, 68, 73, 78, 87, 89, 87, 92, 101, 102, 113, 123, 127, 135, 144, 147, 148, 149, 150, 151, 152],
+	[5, 10, 13, 16, 20, 22, 36, 42, 45, 46, 64, 72, 80, 81, 82, 88, 92, 103, 110, 112, 121, 123, 127, 137, 138, 146, 148, 149, 150, 151, 152]
 ]
 
 # score variable
@@ -22,6 +22,32 @@ var score = 0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	# finishing screen
+	if notes[1].is_empty() and notes[2].is_empty() and notes[3].is_empty() and notes[0].is_empty():
+		%songCompletedPannel.visible = true
+		%scoreLabel.text = str(score)
+		if score > Global.highScore:
+			# if score is higher than hs, itwrites
+			# current score to high score
+			Global.highScore = score
+		# grading system
+		if score >= 250:
+			%gradeText.text = "A"
+			%gradeBackground.animation = "A"
+		elif score < 250 and score > 195:
+			%gradeText.text = "B"
+			%gradeBackground.animation = "B"
+		elif score < 195 and score > 120:
+			%gradeText.text = "C"
+			%gradeBackground.animation = "C"
+		elif score < 120 and score > 70:
+			%gradeText.text = "D"
+			%gradeBackground.animation = "D"
+		elif score < 70:
+			%gradeText.text = "E"
+			%gradeBackground.animation = "E"
+			
+		%HSLabel.text = str(Global.highScore)
 	queue_redraw()
 	
 	for i in 4:
