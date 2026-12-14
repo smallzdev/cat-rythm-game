@@ -12,6 +12,16 @@ var notes = [
 	[5, 10, 13, 16, 20, 22, 36, 42, 45, 46, 64, 72, 80, 81, 82, 88, 92, 103, 110, 112, 121, 123, 127, 137, 138, 146, 148, 149, 150, 151, 152]
 ]
 
+func _ready() -> void:
+	# custom notes for song 2
+	if Global.songID == 2:
+		notes = [
+			[3],
+			[2],
+			[4],
+			[7]
+		]
+
 # score variable
 var score = 0
 
@@ -66,6 +76,7 @@ func _process(delta: float) -> void:
 # the art drawing thing that basically makes the lanes
 # and beats :D
 func _draw() -> void:
+		
 	for i in 5:
 		var start = Vector2(100 * i + 200, 0)
 		var end = Vector2(100 * i + 200, 720)

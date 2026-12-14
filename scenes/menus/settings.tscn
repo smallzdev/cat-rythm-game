@@ -28,7 +28,7 @@ offset_bottom = 1080.0
 scale = Vector2(0.67, 0.67)
 texture = ExtResource("1_del6v")
 
-[node name="gameTitleLabel" type="Label" parent="." unique_id=1725337910]
+[node name="menuTitleLabel" type="Label" parent="." unique_id=1725337910]
 offset_left = 2.0
 offset_top = 11.0
 offset_right = 1284.0
@@ -138,8 +138,20 @@ theme_override_font_sizes/font_size = 42
 text = "RESET ALL DATA"
 script = ExtResource("4_g2810")
 
+[node name="songsettingsButton" type="Button" parent="." unique_id=1329871269]
+offset_left = 483.0
+offset_top = 189.0
+offset_right = 791.0
+offset_bottom = 234.0
+theme = ExtResource("3_d8vgy")
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 42
+text = "Song Settings"
+script = ExtResource("4_g2810")
+
 [connection signal="pressed" from="confirmPannel/cancelDelete" to="confirmPannel/cancelDelete" method="_on_canceldeletion_pressed"]
 [connection signal="pressed" from="confirmPannel/confirmDelete" to="confirmPannel/confirmDelete" method="_on_confirmdelete_pressed"]
 [connection signal="pressed" from="backButton" to="backButton" method="_on_canceldeletion_pressed"]
 [connection signal="value_changed" from="volumeSlider" to="volumeSlider" method="_on_volume_changed"]
 [connection signal="pressed" from="resetButton" to="resetButton" method="_on_resetbutton_pressed"]
+[connection signal="pressed" from="songsettingsButton" to="songsettingsButton" method="_on_songsettings_pressed"]

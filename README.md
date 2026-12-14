@@ -4,10 +4,10 @@ A fun cat rythm game made by Smallz :)
 Play it here: [Not released yet, coming soon]
 
 ## Controlls (PC) 💻
-W, Up -> Up Arrow
-A, Left -> Left Arrow
-S, Down -> Down Arrow
-D, Right -> Right Arrow
+1, W, Up -> Up Arrow
+2, A, Left -> Left Arrow
+3, S, Down -> Down Arrow
+4, D, Right -> Right Arrow
 
 ## Controlls (Controller) 🎮
 Note: I haven't tested if it works yet, and you might need a mouse to navigate the menus.

@@ -12,4 +12,4 @@ func _on_replay_button_pressed() -> void:
 
 func _on_songedit_button_pressed() -> void:
 	finishPannel.visible = false
-	get_tree().change_scene_to_file("res://scenes/menus/settings.tscn")
+	get_tree().change_scene_to_file("res://scenes/menus/song_settings.tscn")

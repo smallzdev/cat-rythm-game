@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bgwi5xwdetpux"]
+
+[ext_resource type="Texture2D" uid="uid://bofsxy1h4wmpl" path="res://assets/images/othermenubackground.png" id="1_lxsps"]
+[ext_resource type="FontFile" uid="uid://rui08eb4wcfa" path="res://assets/other/Squiggle-Script-Regular.ttf" id="2_0jfi0"]
+[ext_resource type="Theme" uid="uid://brre377cdyd15" path="res://assets/other/defaultui.tres" id="3_aitfj"]
+[ext_resource type="Script" uid="uid://b1dd38gj0fu81" path="res://scripts/song_menu_buttons.gd" id="4_aitfj"]
+[ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scenes/menus/back_button.gd" id="5_jceah"]
+
+[node name="Node2D" type="Node2D" unique_id=1586348597]
+
+[node name="backgroundTexture" type="TextureRect" parent="." unique_id=387503173]
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("1_lxsps")
+
+[node name="songLabel" type="Label" parent="backgroundTexture" unique_id=2044295668]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 479.10443
+offset_top = 185.07458
+offset_right = 1486.5671
+offset_bottom = 237.07458
+theme_override_fonts/font = ExtResource("2_0jfi0")
+theme_override_font_sizes/font_size = 52
+text = "Current Song: Error"
+
+[node name="menuTitleLabel" type="Label" parent="." unique_id=1920494523]
+offset_left = 2.0
+offset_top = 11.0
+offset_right = 1284.0
+offset_bottom = 62.0
+theme_override_fonts/font = ExtResource("2_0jfi0")
+theme_override_font_sizes/font_size = 70
+text = "Song Settings"
+horizontal_alignment = 1
+
+[node name="bitbeatButton" type="Button" parent="." unique_id=44343851]
+offset_left = 316.0
+offset_top = 190.0
+offset_right = 624.0
+offset_bottom = 274.0
+theme = ExtResource("3_aitfj")
+theme_override_fonts/font = ExtResource("2_0jfi0")
+theme_override_font_sizes/font_size = 42
+text = "Bit Beat
+(easy)"
+script = ExtResource("4_aitfj")
+
+[node name="mountainButton" type="Button" parent="." unique_id=1594947701]
+offset_left = 709.0
+offset_top = 186.0
+offset_right = 1017.0
+offset_bottom = 270.0
+theme = ExtResource("3_aitfj")
+theme_override_fonts/font = ExtResource("2_0jfi0")
+theme_override_font_sizes/font_size = 42
+text = "Montain King
+(medium)"
+script = ExtResource("4_aitfj")
+
+[node name="backButton" type="Button" parent="." unique_id=1998216967]
+unique_name_in_owner = true
+offset_left = 1133.0
+offset_top = 12.0
+offset_right = 1262.0
+offset_bottom = 64.0
+theme = ExtResource("3_aitfj")
+theme_override_fonts/font = ExtResource("2_0jfi0")
+theme_override_font_sizes/font_size = 42
+text = "Back"
+script = ExtResource("5_jceah")
+
+[connection signal="pressed" from="bitbeatButton" to="bitbeatButton" method="_on_bitbeat_pressed"]
+[connection signal="pressed" from="mountainButton" to="mountainButton" method="_on_mountainking_pressed"]
+[connection signal="pressed" from="backButton" to="backButton" method="_on_canceldeletion_pressed"]

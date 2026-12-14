@@ -1,0 +1,27 @@
+extends Button
+
+# song display label
+@onready var songDisplay = %songLabel
+
+func _ready() -> void:
+	songDisplayUpdate()
+
+# Bit Beat - ID 1
+func _on_bitbeat_pressed() -> void:
+	Global.songID = 1
+	songDisplayUpdate()
+
+# Mountain King - ID 2
+func _on_mountainking_pressed() -> void:
+	Global.songID = 2
+	songDisplayUpdate()
+
+# updates the label displaying current song name
+func songDisplayUpdate():
+	print("Song updated")
+	if Global.songID == 1:
+		songDisplay.text = "Current Song: Bit Beat"
+	elif Global.songID == 2:
+		songDisplay.text = "Current Song: Mountain King"
+	else:
+		songDisplay.text = "Current Song: Error, song not found."
