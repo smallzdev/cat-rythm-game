@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://bofsxy1h4wmpl" path="res://assets/images/othermenubackground.png" id="1_cu0al"]
 [ext_resource type="FontFile" uid="uid://rui08eb4wcfa" path="res://assets/other/Squiggle-Script-Regular.ttf" id="2_44wmd"]
 [ext_resource type="Theme" uid="uid://brre377cdyd15" path="res://assets/other/defaultui.tres" id="2_yrcfj"]
-[ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scenes/menus/back_button.gd" id="3_b2mra"]
-[ext_resource type="Script" uid="uid://bof3sp83h61wi" path="res://scenes/menus/credits_buttons.gd" id="4_44wmd"]
+[ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scripts/buttons/back_button.gd" id="3_b2mra"]
+[ext_resource type="Script" uid="uid://bof3sp83h61wi" path="res://scripts/buttons/credits_buttons.gd" id="4_44wmd"]
 
 [node name="Node2D" type="Node2D" unique_id=577765531]
 
@@ -38,7 +38,9 @@ to visit my github!
 
 What did I make??? I made everything from scripts, to art. Same for 
 the fonts that I made myself. I also followed a Hackclub tutorial 
-found at shredder.hackclub.com for the first part of making this game :)"
+found at shredder.hackclub.com for the first part of making this game :)
+
+Also the songs 'Mountain King' and 'Bit Beat' aren't made by me."
 horizontal_alignment = 1
 
 [node name="githubButton" type="Button" parent="." unique_id=1188065627]

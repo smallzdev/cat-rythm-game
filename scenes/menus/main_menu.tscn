@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://8lowqwmtir4w"]
 
 [ext_resource type="Texture2D" uid="uid://b6w3o3gk21obi" path="res://assets/images/background.png" id="1_ovrgc"]
-[ext_resource type="Script" uid="uid://dsjll7qnmf8k6" path="res://scripts/main_menu_buttons.gd" id="1_xqga4"]
+[ext_resource type="Script" uid="uid://dsjll7qnmf8k6" path="res://scripts/buttons/main_menu_buttons.gd" id="1_xqga4"]
 [ext_resource type="FontFile" uid="uid://rui08eb4wcfa" path="res://assets/other/Squiggle-Script-Regular.ttf" id="2_imvie"]
 [ext_resource type="Texture2D" uid="uid://db13cof0u8wpe" path="res://assets/cats/orange-cat.png" id="3_2o76q"]
 [ext_resource type="Theme" uid="uid://brre377cdyd15" path="res://assets/other/defaultui.tres" id="3_6bivr"]

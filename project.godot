@@ -14,6 +14,10 @@ config/name="cat rythm game"
 run/main_scene="uid://8lowqwmtir4w"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[audio]
+
+buses/default_bus_layout="res://assets/other/default_bus_layout.tres"
+
 [autoload]
 
 Global="*uid://b53o3wtwmycah"

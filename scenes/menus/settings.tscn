@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dy0k3631htfdk"]
 
 [ext_resource type="Texture2D" uid="uid://bofsxy1h4wmpl" path="res://assets/images/othermenubackground.png" id="1_del6v"]
-[ext_resource type="Script" uid="uid://w7w17h2wkfmr" path="res://scenes/menus/confirmdeletion.gd" id="2_erjg3"]
+[ext_resource type="Script" uid="uid://w7w17h2wkfmr" path="res://scripts/buttons/confirmdeletion.gd" id="2_erjg3"]
 [ext_resource type="FontFile" uid="uid://rui08eb4wcfa" path="res://assets/other/Squiggle-Script-Regular.ttf" id="2_v4co7"]
 [ext_resource type="Theme" uid="uid://brre377cdyd15" path="res://assets/other/defaultui.tres" id="3_d8vgy"]
-[ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scenes/menus/back_button.gd" id="3_e7wif"]
-[ext_resource type="Script" uid="uid://dh75i2skyuef2" path="res://scenes/menus/reset_button.gd" id="4_g2810"]
-[ext_resource type="Script" uid="uid://bxlfe2uuj06wj" path="res://scenes/menus/volume.gd" id="4_swl1s"]
+[ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scripts/buttons/back_button.gd" id="3_e7wif"]
+[ext_resource type="Script" uid="uid://dh75i2skyuef2" path="res://scripts/buttons/reset_button.gd" id="4_g2810"]
+[ext_resource type="Script" uid="uid://bxlfe2uuj06wj" path="res://scripts/volume.gd" id="4_swl1s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4gxgr"]
 bg_color = Color(0.5239031, 0.59339577, 0.8028884, 1)

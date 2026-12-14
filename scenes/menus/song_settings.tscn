@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://bofsxy1h4wmpl" path="res://assets/images/othermenubackground.png" id="1_lxsps"]
 [ext_resource type="FontFile" uid="uid://rui08eb4wcfa" path="res://assets/other/Squiggle-Script-Regular.ttf" id="2_0jfi0"]
 [ext_resource type="Theme" uid="uid://brre377cdyd15" path="res://assets/other/defaultui.tres" id="3_aitfj"]
-[ext_resource type="Script" uid="uid://b1dd38gj0fu81" path="res://scripts/song_menu_buttons.gd" id="4_aitfj"]
-[ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scenes/menus/back_button.gd" id="5_jceah"]
+[ext_resource type="Script" uid="uid://b1dd38gj0fu81" path="res://scripts/buttons/song_menu_buttons.gd" id="4_aitfj"]
+[ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scripts/buttons/back_button.gd" id="5_jceah"]
 
 [node name="Node2D" type="Node2D" unique_id=1586348597]
 
@@ -59,12 +59,12 @@ text = "Montain King
 (medium)"
 script = ExtResource("4_aitfj")
 
-[node name="backButton" type="Button" parent="." unique_id=1998216967]
+[node name="backButton" type="Button" parent="." unique_id=1997942268]
 unique_name_in_owner = true
-offset_left = 1133.0
-offset_top = 12.0
-offset_right = 1262.0
-offset_bottom = 64.0
+offset_left = 34.0
+offset_top = 23.0
+offset_right = 163.0
+offset_bottom = 75.0
 theme = ExtResource("3_aitfj")
 theme_override_fonts/font = ExtResource("2_0jfi0")
 theme_override_font_sizes/font_size = 42

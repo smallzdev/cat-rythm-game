@@ -8,18 +8,21 @@ extends Node2D
 var notes = [
 	[2, 7, 11, 12, 16, 25, 29, 32, 39, 43, 49, 70, 75, 82, 85, 94, 97, 105, 115, 117, 125, 126, 127, 131, 141, 151, 155],
 	[3, 8, 10, 12, 22, 23, 28, 30, 35, 37, 43, 47, 60, 66, 72, 75, 77, 86, 94, 99, 108, 114, 119, 127, 134, 140, 149],
-	[4, 9, 11, 15, 17, 21, 24, 27, 29, 33, 42, 52, 68, 73, 78, 87, 89, 87, 92, 101, 102, 113, 123, 127, 135, 144, 147, 148, 149, 150, 151, 152],
+	[4, 9, 11, 15, 17, 21, 24, 27, 29, 33, 42, 52, 68, 73, 78, 87, 89, 92, 101, 102, 113, 123, 127, 135, 144, 147, 148, 149, 150, 151, 152],
 	[5, 10, 13, 16, 20, 22, 36, 42, 45, 46, 64, 72, 80, 81, 82, 88, 92, 103, 110, 112, 121, 123, 127, 137, 138, 146, 148, 149, 150, 151, 152]
 ]
 
 func _ready() -> void:
+	if Global.songID == 1:
+		$conductorBitBeat.play()
 	# custom notes for song 2
 	if Global.songID == 2:
+		$conductorMountainKing.play()
 		notes = [
-			[3],
-			[2],
-			[4],
-			[7]
+			[13, 33, 41, 50, 55, 57, 58, 59, 65, 71, 75, 81, 82, 86, 91, 94, 95, 96, 102, 112, 113, 114, 116, 117, 124, 126, 132, 134, 140, 141, 148, 149, 150, 152, 154, 165, 166, 167, 168, 173, 174, 176, 177, 179, 185, 193, 194, 195, 198, 203, 204, 205, 215, 216],
+			[3, 6, 9, 14, 18, 23, 26, 29, 34, 38, 42, 49, 54, 60, 62, 72, 76, 81, 82, 84, 86, 104, 123, 127, 137, 138, 139, 140, 141, 142, 147, 151, 152, 153, 155, 160, 161, 162, 163, 164, 170, 172, 178, 180, 181, 185, 189, 190, 195, 197, 202, 209, 210, 211, 213, 219],
+			[4, 7, 10, 16, 20, 24, 27, 30, 36, 43, 48, 53, 61, 63, 68, 78, 85, 90, 93, 98, 114, 115, 116, 118, 119, 122, 128, 129, 130, 142, 144, 146, 150, 153, 156, 159, 161, 162, 163, 164, 169, 176, 177, 182, 186, 187, 192, 193, 198, 199, 200, 201, 208, 211, 214, 217, 218],
+			[11, 12, 17, 31, 32, 44, 47, 52, 67, 69, 74, 79, 85, 88, 99, 100, 112, 113, 120, 121, 124, 131, 133, 135, 137, 138, 139, 145, 151, 154, 155, 156, 158, 159, 160, 165, 166, 167, 172, 173, 174, 178, 179, 183, 184, 186, 191, 194, 197, 205, 206, 211, 212, 218, 219]
 		]
 
 # score variable
@@ -32,8 +35,13 @@ var score = 0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	var songfinished = false
+	if Global.songID == 1 and not $conductorBitBeat.playing:
+		songfinished = true
+	elif Global.songID == 2 and not $conductorMountainKing.playing:
+		songfinished = true
 	# finishing screen
-	if notes[1].is_empty() and notes[2].is_empty() and notes[3].is_empty() and notes[0].is_empty():
+	if songfinished and notes[1].is_empty() and notes[2].is_empty() and notes[3].is_empty() and notes[0].is_empty():
 		%songCompletedPannel.visible = true
 		%scoreLabel.text = str(score)
 		if score > Global.highScore:
@@ -64,11 +72,21 @@ func _process(delta: float) -> void:
 		var lane = notes[i]
 		while not lane.is_empty():
 			var note = lane[0]
-			if note < $conductorBitBeat.beat - 0.5:
-				lane.pop_front()
-				hitLabel.text = "Miss :("
+			if Global.songID == 1:
+				if note < $conductorBitBeat.beat - 0.5:
+					lane.pop_front()
+					hitLabel.text = "Miss :("
+				else:
+					break
+			elif Global.songID == 2:
+				if note < $conductorMountainKing.beat - 0.5:
+					lane.pop_front()
+					hitLabel.text = "Miss :("
+				else:
+					break
 			else:
-				break
+				# this is here for easy debug
+				print("Error, Song ID invalid in main_game.gd script.")
 	# updates both high score and score.
 	statLabel.text = "Score: " + str(score) + "
 	High Score: " + str(Global.highScore)
@@ -90,6 +108,8 @@ func _draw() -> void:
 	for i in 4:
 		for note in notes[i]:
 			var y = 620 + 100 * ($conductorBitBeat.beat - note)
+			if Global.songID == 2:
+				y = 620 + 100 * ($conductorMountainKing.beat - note)
 			var start = Vector2(100 * i + 200, y)
 			var end = Vector2(100 * (i+1) + 200, y)
 			draw_line(start, end, Color.BLACK, 5)
@@ -113,6 +133,8 @@ func _handle_note_press(lane: int) -> void:
 # made this a variable cuz it was getting annoying typing
 # everything
 	var beatTimeCheckThing = abs($conductorBitBeat.beat - note)
+	if Global.songID == 2:
+		beatTimeCheckThing = abs($conductorMountainKing.beat - note)
 	
 	# basically, it adds points depending on how close to
 	# the actual beattime you were. If that makes sense...

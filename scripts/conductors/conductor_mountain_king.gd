@@ -1,7 +1,8 @@
 extends AudioStreamPlayer
+# For bit beat and mountain king
 
 # beats per minuite
-@export var bpm = 162
+@export var bpm = 240
 
 # beat
 var beat := 0.0
