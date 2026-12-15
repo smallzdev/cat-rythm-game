@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://qq3gik72l32c"]
+
+[ext_resource type="FontFile" uid="uid://rui08eb4wcfa" path="res://assets/other/Squiggle-Script-Regular.ttf" id="1_4bmlg"]
+[ext_resource type="Script" uid="uid://dku0cebhsbvtb" path="res://scenes/menus/loader.gd" id="1_gqxiw"]
+[ext_resource type="Texture2D" uid="uid://bofsxy1h4wmpl" path="res://assets/images/othermenubackground.png" id="2_qmmt4"]
+
+[node name="Node2D" type="Node2D" unique_id=1374743064]
+script = ExtResource("1_gqxiw")
+
+[node name="backgroundTexture" type="TextureRect" parent="." unique_id=47656422]
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.67, 0.67)
+texture = ExtResource("2_qmmt4")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=671385709]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 206.0
+offset_top = 302.0
+offset_right = 1079.0
+offset_bottom = 377.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_4bmlg")
+theme_override_font_sizes/font_size = 56
+
+[node name="titleLabel" type="Label" parent="." unique_id=303508015]
+offset_left = 29.0
+offset_top = 21.0
+offset_right = 1312.0
+offset_bottom = 69.0
+theme_override_fonts/font = ExtResource("1_4bmlg")
+theme_override_font_sizes/font_size = 48
+text = "Loading some awesome files..."
+
+[node name="errorLabel" type="Label" parent="." unique_id=1423478537]
+visible = false
+offset_left = 92.0
+offset_top = 397.0
+offset_right = 1177.0
+offset_bottom = 445.0
+theme_override_colors/font_color = Color(1, 0.32156864, 0.21960784, 1)
+theme_override_fonts/font = ExtResource("1_4bmlg")
+theme_override_font_sizes/font_size = 48
+text = "Error, failed to load. Please restart the game / browser"

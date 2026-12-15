@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://buywkjur33fo4"]
 
 [ext_resource type="Script" uid="uid://d0fr01rjb6jtp" path="res://scripts/main_game.gd" id="1_cnsl8"]
-[ext_resource type="AudioStream" uid="uid://cn3ujimbs881h" path="res://assets/music/bitbeat.wav" id="1_k7bwd"]
 [ext_resource type="Script" uid="uid://bmghothxpn45n" path="res://scripts/conductors/conductor_bit_beat.gd" id="2_bmr0k"]
+[ext_resource type="AudioStream" uid="uid://b5dfd00j1h8xq" path="res://assets/music/bitbeat.ogg" id="3_835ov"]
 [ext_resource type="Texture2D" uid="uid://db13cof0u8wpe" path="res://assets/cats/orange-cat.png" id="4_jrelu"]
 [ext_resource type="Texture2D" uid="uid://cnggd5l0ulc1g" path="res://assets/images/maingamebackground.png" id="4_ofu2t"]
-[ext_resource type="AudioStream" uid="uid://c5sf1815060sb" path="res://assets/music/mountainking.wav" id="5_5dg03"]
+[ext_resource type="AudioStream" uid="uid://gr4ppn0jar00" path="res://assets/music/mountainking.ogg" id="5_p5odr"]
 [ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scripts/buttons/back_button.gd" id="6_5swvr"]
 [ext_resource type="Theme" uid="uid://brre377cdyd15" path="res://assets/other/defaultui.tres" id="6_15psp"]
 [ext_resource type="Script" uid="uid://b6k8omwdo1nv3" path="res://scripts/conductors/conductor_mountain_king.gd" id="6_duxr6"]
@@ -118,11 +118,11 @@ scale = Vector2(0.67, 0.67)
 texture = ExtResource("4_ofu2t")
 
 [node name="conductorBitBeat" type="AudioStreamPlayer" parent="." unique_id=1794482844]
-stream = ExtResource("1_k7bwd")
+stream = ExtResource("3_835ov")
 script = ExtResource("2_bmr0k")
 
 [node name="conductorMountainKing" type="AudioStreamPlayer" parent="." unique_id=2063528448]
-stream = ExtResource("5_5dg03")
+stream = ExtResource("5_p5odr")
 script = ExtResource("6_duxr6")
 
 [node name="statsLabel" type="Label" parent="." unique_id=325993242]

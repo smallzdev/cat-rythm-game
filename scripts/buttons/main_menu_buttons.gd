@@ -5,7 +5,7 @@ func _ready() -> void:
 
 # main play button
 func _on_playbutton_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/menus/main_game.tscn")
+	get_tree().change_scene_to_file("res://scenes/menus/loader.tscn")
 
 func _on_credits_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/menus/credits.tscn")
