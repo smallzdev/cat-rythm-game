@@ -5,6 +5,8 @@ extends Button
 
 func _ready() -> void:
 	songDisplayUpdate()
+	%HS1Label.text = "High Score: " + str(Global.highScore1)
+	%HS2Label.text = "High Score: " + str(Global.highScore2)
 
 # Bit Beat - ID 1
 func _on_bitbeat_pressed() -> void:

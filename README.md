@@ -33,7 +33,11 @@ Left Stick Down -> Down Arrow
 Left Stick Right -> Right Arrow
 
 ## Controlls (Mobile / Touchscreen)
-Mobile support is coming soon :0
+Note: Like the controller one, this hasn't been tested yet and it may not work / have bugs. I'll test it very soon though.
+
+To navigate the menus, just click on the buttons / UI. For the volume changing just drag.
+
+When you're in the actual game, simply just tap on the square beneath the line where the notes land. It should work. Make sure to let go, and you cant hold it. (i dont think)
 
 ## Licence 🪪
 All rights reserve to the owner (@smallzdev on github) 2026. You are currently not allowed to sell, modify, or redistribute this. However, a new licence may be created, so stay tuned.

@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://rui08eb4wcfa" path="res://assets/other/Squiggle-Script-Regular.ttf" id="2_v4co7"]
 [ext_resource type="Theme" uid="uid://brre377cdyd15" path="res://assets/other/defaultui.tres" id="3_d8vgy"]
 [ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scripts/buttons/back_button.gd" id="3_e7wif"]
-[ext_resource type="Script" uid="uid://dh75i2skyuef2" path="res://scripts/buttons/reset_button.gd" id="4_g2810"]
+[ext_resource type="Script" uid="uid://dh75i2skyuef2" path="res://scripts/buttons/settings_buttons.gd" id="4_g2810"]
 [ext_resource type="Script" uid="uid://bxlfe2uuj06wj" path="res://scripts/volume.gd" id="4_swl1s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4gxgr"]
@@ -37,6 +37,83 @@ theme_override_fonts/font = ExtResource("2_v4co7")
 theme_override_font_sizes/font_size = 70
 text = "Settings"
 horizontal_alignment = 1
+
+[node name="backButton" type="Button" parent="." unique_id=1769062522]
+unique_name_in_owner = true
+offset_left = 34.0
+offset_top = 23.0
+offset_right = 163.0
+offset_bottom = 75.0
+theme = ExtResource("3_d8vgy")
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 42
+text = "Back"
+script = ExtResource("3_e7wif")
+
+[node name="volumeLabel" type="Label" parent="." unique_id=1197926554]
+unique_name_in_owner = true
+offset_left = 315.0
+offset_top = 129.0
+offset_right = 542.0
+offset_bottom = 176.0
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 38
+text = "Volume: Error"
+
+[node name="volumeSlider" type="HSlider" parent="." unique_id=278774498]
+unique_name_in_owner = true
+offset_left = 585.0
+offset_top = 137.0
+offset_right = 932.0
+offset_bottom = 164.0
+theme = ExtResource("3_d8vgy")
+max_value = 1.0
+step = 0.1
+script = ExtResource("4_swl1s")
+
+[node name="resetButton" type="Button" parent="." unique_id=1822699477]
+offset_left = 486.0
+offset_top = 525.0
+offset_right = 794.0
+offset_bottom = 570.0
+theme = ExtResource("3_d8vgy")
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 42
+text = "RESET ALL DATA"
+script = ExtResource("4_g2810")
+
+[node name="songsettingsButton" type="Button" parent="." unique_id=1329871269]
+offset_left = 546.0
+offset_top = 260.0
+offset_right = 843.0
+offset_bottom = 305.0
+theme = ExtResource("3_d8vgy")
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 42
+text = "Song Settings"
+script = ExtResource("4_g2810")
+
+[node name="gingerAppearanceButton" type="Button" parent="." unique_id=197953597]
+offset_left = 544.0
+offset_top = 192.0
+offset_right = 729.0
+offset_bottom = 237.0
+theme = ExtResource("3_d8vgy")
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 42
+text = "Ginger"
+script = ExtResource("4_g2810")
+
+[node name="greyAppearanceButton" type="Button" parent="." unique_id=1729052102]
+offset_left = 800.0
+offset_top = 192.0
+offset_right = 985.0
+offset_bottom = 237.0
+theme = ExtResource("3_d8vgy")
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 42
+text = "Grey"
+script = ExtResource("4_g2810")
 
 [node name="confirmPannel" type="Panel" parent="." unique_id=1534992406]
 unique_name_in_owner = true
@@ -94,64 +171,20 @@ theme_override_font_sizes/font_size = 38
 text = "Confirm"
 script = ExtResource("2_erjg3")
 
-[node name="backButton" type="Button" parent="." unique_id=1769062522]
-unique_name_in_owner = true
-offset_left = 34.0
-offset_top = 23.0
-offset_right = 163.0
-offset_bottom = 75.0
-theme = ExtResource("3_d8vgy")
-theme_override_fonts/font = ExtResource("2_v4co7")
-theme_override_font_sizes/font_size = 42
-text = "Back"
-script = ExtResource("3_e7wif")
-
-[node name="volumeLabel" type="Label" parent="." unique_id=1197926554]
-unique_name_in_owner = true
-offset_left = 315.0
-offset_top = 129.0
-offset_right = 542.0
-offset_bottom = 176.0
+[node name="appearanceSettingLabel" type="Label" parent="." unique_id=500842739]
+offset_left = 285.0
+offset_top = 196.0
+offset_right = 530.0
+offset_bottom = 234.0
 theme_override_fonts/font = ExtResource("2_v4co7")
 theme_override_font_sizes/font_size = 38
-text = "Volume: Error"
+text = "Cat Appearance:"
 
-[node name="volumeSlider" type="HSlider" parent="." unique_id=278774498]
-unique_name_in_owner = true
-offset_left = 585.0
-offset_top = 137.0
-offset_right = 932.0
-offset_bottom = 164.0
-theme = ExtResource("3_d8vgy")
-max_value = 1.0
-step = 0.1
-script = ExtResource("4_swl1s")
-
-[node name="resetButton" type="Button" parent="." unique_id=1822699477]
-offset_left = 486.0
-offset_top = 525.0
-offset_right = 794.0
-offset_bottom = 570.0
-theme = ExtResource("3_d8vgy")
-theme_override_fonts/font = ExtResource("2_v4co7")
-theme_override_font_sizes/font_size = 42
-text = "RESET ALL DATA"
-script = ExtResource("4_g2810")
-
-[node name="songsettingsButton" type="Button" parent="." unique_id=1329871269]
-offset_left = 483.0
-offset_top = 189.0
-offset_right = 791.0
-offset_bottom = 234.0
-theme = ExtResource("3_d8vgy")
-theme_override_fonts/font = ExtResource("2_v4co7")
-theme_override_font_sizes/font_size = 42
-text = "Song Settings"
-script = ExtResource("4_g2810")
-
-[connection signal="pressed" from="confirmPannel/cancelDelete" to="confirmPannel/cancelDelete" method="_on_canceldeletion_pressed"]
-[connection signal="pressed" from="confirmPannel/confirmDelete" to="confirmPannel/confirmDelete" method="_on_confirmdelete_pressed"]
 [connection signal="pressed" from="backButton" to="backButton" method="_on_canceldeletion_pressed"]
 [connection signal="value_changed" from="volumeSlider" to="volumeSlider" method="_on_volume_changed"]
 [connection signal="pressed" from="resetButton" to="resetButton" method="_on_resetbutton_pressed"]
 [connection signal="pressed" from="songsettingsButton" to="songsettingsButton" method="_on_songsettings_pressed"]
+[connection signal="pressed" from="gingerAppearanceButton" to="gingerAppearanceButton" method="_on_ginger_appearance_button_pressed"]
+[connection signal="pressed" from="greyAppearanceButton" to="greyAppearanceButton" method="_on_grey_appearance_button_pressed"]
+[connection signal="pressed" from="confirmPannel/cancelDelete" to="confirmPannel/cancelDelete" method="_on_canceldeletion_pressed"]
+[connection signal="pressed" from="confirmPannel/confirmDelete" to="confirmPannel/confirmDelete" method="_on_confirmdelete_pressed"]

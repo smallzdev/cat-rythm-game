@@ -13,16 +13,22 @@ var notes = [
 ]
 
 func _ready() -> void:
+	# cat appearance
+	%catSprite.frame = Global.catAppearance
+	
 	if Global.songID == 1:
 		$conductorBitBeat.play()
+		%HSLabel.text = str(Global.highScore1)
+		
 	# custom notes for song 2
-	if Global.songID == 2:
+	elif Global.songID == 2:
+		%HSLabel.text = str(Global.highScore2)
 		$conductorMountainKing.play()
 		notes = [
-			[13, 33, 41, 50, 55, 57, 58, 59, 65, 71, 75, 81, 82, 86, 91, 94, 95, 96, 102, 112, 113, 114, 116, 117, 124, 126, 132, 134, 140, 141, 148, 149, 150, 152, 154, 165, 166, 167, 168, 173, 174, 176, 177, 179, 185, 193, 194, 195, 198, 203, 204, 205, 215, 216],
-			[3, 6, 9, 14, 18, 23, 26, 29, 34, 38, 42, 49, 54, 60, 62, 72, 76, 81, 82, 84, 86, 104, 123, 127, 137, 138, 139, 140, 141, 142, 147, 151, 152, 153, 155, 160, 161, 162, 163, 164, 170, 172, 178, 180, 181, 185, 189, 190, 195, 197, 202, 209, 210, 211, 213, 219],
-			[4, 7, 10, 16, 20, 24, 27, 30, 36, 43, 48, 53, 61, 63, 68, 78, 85, 90, 93, 98, 114, 115, 116, 118, 119, 122, 128, 129, 130, 142, 144, 146, 150, 153, 156, 159, 161, 162, 163, 164, 169, 176, 177, 182, 186, 187, 192, 193, 198, 199, 200, 201, 208, 211, 214, 217, 218],
-			[11, 12, 17, 31, 32, 44, 47, 52, 67, 69, 74, 79, 85, 88, 99, 100, 112, 113, 120, 121, 124, 131, 133, 135, 137, 138, 139, 145, 151, 154, 155, 156, 158, 159, 160, 165, 166, 167, 172, 173, 174, 178, 179, 183, 184, 186, 191, 194, 197, 205, 206, 211, 212, 218, 219]
+			[13, 33, 41, 50, 55, 57, 58, 59, 65, 71, 75, 81, 82, 86, 91, 94, 95, 96, 102, 112, 113, 114, 116, 117, 124, 126, 132, 134, 140, 141, 148, 149, 150, 152, 154, 165, 166, 167, 168, 173, 174, 176, 177, 179, 185, 193, 194, 195, 198, 203, 204, 205, 215, 216, 220, 222, 224, 225, 231, 233, 235, 238, 239, 242, 245, 255, 261, 264, 267, 273, 279, 281, 284, 285, 286, 303],
+			[3, 6, 9, 14, 18, 23, 26, 29, 34, 38, 42, 49, 54, 60, 62, 72, 76, 81, 82, 84, 86, 104, 123, 127, 137, 138, 139, 140, 141, 142, 147, 151, 152, 153, 155, 160, 161, 162, 163, 164, 170, 172, 178, 180, 181, 185, 189, 190, 195, 197, 202, 209, 210, 211, 213, 219, 221, 227, 228, 230, 235, 242, 245, 254, 256, 261, 264, 268, 272, 279, 281, 284, 285, 286, 302],
+			[4, 7, 10, 16, 20, 24, 27, 30, 36, 43, 48, 53, 61, 63, 68, 78, 85, 90, 93, 98, 114, 115, 116, 118, 119, 122, 128, 129, 130, 142, 144, 146, 150, 153, 156, 159, 161, 162, 163, 164, 169, 176, 177, 182, 186, 187, 192, 193, 198, 199, 200, 201, 208, 211, 214, 217, 218, 221, 223, 225, 226, 232, 233, 236, 242, 248, 253, 257, 261, 269, 271, 276, 281, 284, 287, 288, 303],
+			[11, 12, 17, 31, 32, 44, 47, 52, 67, 69, 74, 79, 85, 88, 99, 100, 112, 113, 120, 121, 124, 131, 133, 135, 137, 138, 139, 145, 151, 154, 155, 156, 158, 159, 160, 165, 166, 167, 172, 173, 174, 178, 179, 183, 184, 186, 191, 194, 197, 205, 206, 211, 212, 218, 219, 220, 227, 228, 229, 232, 237, 242, 248, 252, 258, 261, 270, 276, 281, 284, 287, 288, 303]
 		]
 
 # score variable
@@ -40,32 +46,64 @@ func _process(delta: float) -> void:
 		songfinished = true
 	elif Global.songID == 2 and not $conductorMountainKing.playing:
 		songfinished = true
-	# finishing screen
+	# finishing scree
+
 	if songfinished and notes[1].is_empty() and notes[2].is_empty() and notes[3].is_empty() and notes[0].is_empty():
 		%songCompletedPannel.visible = true
 		%scoreLabel.text = str(score)
-		if score > Global.highScore:
+		if Global.songID == 1 and score > Global.highScore1:
 			# if score is higher than hs, itwrites
 			# current score to high score
-			Global.highScore = score
-		# grading system
-		if score >= 250:
-			%gradeText.text = "A"
-			%gradeBackground.animation = "A"
-		elif score < 250 and score > 195:
-			%gradeText.text = "B"
-			%gradeBackground.animation = "B"
-		elif score < 195 and score > 120:
-			%gradeText.text = "C"
-			%gradeBackground.animation = "C"
-		elif score < 120 and score > 70:
-			%gradeText.text = "D"
-			%gradeBackground.animation = "D"
-		elif score < 70:
-			%gradeText.text = "E"
-			%gradeBackground.animation = "E"
+			Global.highScore1 = score
+		elif Global.songID == 2 and score > Global.highScore2:
+			Global.highScore2 = score
+		
+		if Global.songID == 1:
+			# song name finishing pannel
+			%songNameLabel.text = "Song Name: Bit Beat"
 			
-		%HSLabel.text = str(Global.highScore)
+			# grading system
+			if score >= 250:
+				%gradeText.text = "A"
+				%gradeBackground.animation = "A"
+			elif score < 250 and score > 195:
+				%gradeText.text = "B"
+				%gradeBackground.animation = "B"
+			elif score < 195 and score > 120:
+				%gradeText.text = "C"
+				%gradeBackground.animation = "C"
+			elif score < 120 and score > 70:
+				%gradeText.text = "D"
+				%gradeBackground.animation = "D"
+			elif score < 70:
+				%gradeText.text = "E"
+				%gradeBackground.animation = "E"
+				
+		elif Global.songID == 2:
+			# song name finishing pannel
+			%songNameLabel.text = "Song Name: Mountain King"
+			
+			# grading system
+			if score >= 350:
+				%gradeText.text = "A"
+				%gradeBackground.animation = "A"
+			elif score < 350 and score > 250:
+				%gradeText.text = "B"
+				%gradeBackground.animation = "B"
+			elif score < 250 and score > 180:
+				%gradeText.text = "C"
+				%gradeBackground.animation = "C"
+			elif score < 180 and score > 100:
+				%gradeText.text = "D"
+				%gradeBackground.animation = "D"
+			elif score < 100:
+				%gradeText.text = "E"
+				%gradeBackground.animation = "E"
+			%HSLabel.text = str(Global.highScore1)
+				
+		elif Global.songID == 2 and score > Global.highScore2:
+			Global.highScore2 = score
+			
 	queue_redraw()
 	
 	for i in 4:
@@ -87,9 +125,14 @@ func _process(delta: float) -> void:
 			else:
 				# this is here for easy debug
 				print("Error, Song ID invalid in main_game.gd script.")
-	# updates both high score and score.
-	statLabel.text = "Score: " + str(score) + "
-	High Score: " + str(Global.highScore)
+				
+	if Global.songID == 1:
+		# updates both high score and score.
+		statLabel.text = "Score: " + str(score) + "
+		High Score: " + str(Global.highScore1)
+	elif Global.songID == 2:
+		statLabel.text = "Score: " + str(score) + "
+		High Score: " + str(Global.highScore2)
 
 # the art drawing thing that basically makes the lanes
 # and beats :D
@@ -155,3 +198,13 @@ func _handle_note_press(lane: int) -> void:
 		score -= 2
 		hitLabel.text = "Bad"
 	
+# mobile controls
+func _on_touch1_pressed() -> void:
+	_handle_note_press(0)
+	print(67)
+func _on_touch_2_pressed() -> void:
+	_handle_note_press(1)
+func _on_touch3_pressed() -> void:
+	_handle_note_press(2)
+func _on_touch4_pressed() -> void:
+	_handle_note_press(3)

@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://b6k8omwdo1nv3" path="res://scripts/conductors/conductor_mountain_king.gd" id="6_duxr6"]
 [ext_resource type="FontFile" uid="uid://rui08eb4wcfa" path="res://assets/other/Squiggle-Script-Regular.ttf" id="6_iwt2b"]
 [ext_resource type="Texture2D" uid="uid://cblb876u08ab2" path="res://assets/images/GradeBackgrounds/greengrade.png" id="9_62h7q"]
+[ext_resource type="Texture2D" uid="uid://v0lruvi1mv4a" path="res://assets/cats/greycat.png" id="9_835ov"]
 [ext_resource type="Texture2D" uid="uid://b2gt8sn4gyrdx" path="res://assets/images/GradeBackgrounds/bluegrade.png" id="10_w2tlr"]
 [ext_resource type="Texture2D" uid="uid://xb7v866wkw2v" path="res://assets/images/GradeBackgrounds/yellowgrade.png" id="11_5dg03"]
 [ext_resource type="Texture2D" uid="uid://c0qjx8p0cd2p2" path="res://assets/images/GradeBackgrounds/orangegrade.png" id="12_duxr6"]
@@ -42,6 +43,9 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("4_jrelu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_835ov")
 }],
 "loop": 1,
 "name": &"idle",
@@ -132,7 +136,8 @@ theme_override_font_sizes/font_size = 25
 text = "SCORE:
 HIGH SCORE:"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=949074165]
+[node name="catSprite" type="AnimatedSprite2D" parent="." unique_id=949074165]
+unique_name_in_owner = true
 texture_filter = 1
 position = Vector2(1025, 439.00003)
 scale = Vector2(12, 12)
@@ -258,9 +263,9 @@ script = ExtResource("14_w2tlr")
 [node name="scoreLabel" type="Label" parent="songCompletedPannel" unique_id=421816237]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 19.0
+offset_left = 29.0
 offset_top = 250.0
-offset_right = 262.0
+offset_right = 442.0
 offset_bottom = 287.0
 theme_override_fonts/font = ExtResource("6_iwt2b")
 theme_override_font_sizes/font_size = 37
@@ -271,7 +276,7 @@ unique_name_in_owner = true
 layout_mode = 0
 offset_left = 30.0
 offset_top = 281.0
-offset_right = 262.0
+offset_right = 449.0
 offset_bottom = 318.0
 theme_override_fonts/font = ExtResource("6_iwt2b")
 theme_override_font_sizes/font_size = 37
@@ -282,13 +287,45 @@ unique_name_in_owner = true
 layout_mode = 0
 offset_left = 30.0
 offset_top = 310.0
-offset_right = 263.0
+offset_right = 721.0
 offset_bottom = 347.0
 theme_override_fonts/font = ExtResource("6_iwt2b")
 theme_override_font_sizes/font_size = 37
 text = "Song Name: N/A"
 
+[node name="touch1" type="Button" parent="." unique_id=668339936]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 201.0
+offset_top = 614.0
+offset_right = 300.0
+offset_bottom = 722.0
+
+[node name="touch2" type="Button" parent="." unique_id=1638322980]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 300.0
+offset_top = 614.0
+offset_right = 399.0
+offset_bottom = 722.0
+
+[node name="touch3" type="Button" parent="." unique_id=19554315]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 400.0
+offset_top = 614.0
+offset_right = 499.0
+offset_bottom = 722.0
+
+[node name="touch4" type="Button" parent="." unique_id=1635478236]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = 500.0
+offset_top = 614.0
+offset_right = 599.0
+offset_bottom = 722.0
+
 [connection signal="pressed" from="backButton" to="backButton" method="_on_canceldeletion_pressed"]
 [connection signal="pressed" from="songCompletedPannel/homeButton" to="songCompletedPannel/homeButton" method="_on_home_button_pressed"]
 [connection signal="pressed" from="songCompletedPannel/replayButton" to="songCompletedPannel/replayButton" method="_on_replay_button_pressed"]
 [connection signal="pressed" from="songCompletedPannel/songeditButton" to="songCompletedPannel/songeditButton" method="_on_songedit_button_pressed"]
+[connection signal="pressed" from="touch1" to="." method="_on_touch1_pressed"]
+[connection signal="pressed" from="touch2" to="." method="_on_touch_2_pressed"]
+[connection signal="pressed" from="touch3" to="." method="_on_touch3_pressed"]
+[connection signal="pressed" from="touch4" to="." method="_on_touch4_pressed"]

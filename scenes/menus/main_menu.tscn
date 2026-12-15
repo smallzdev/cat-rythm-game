@@ -5,6 +5,21 @@
 [ext_resource type="FontFile" uid="uid://rui08eb4wcfa" path="res://assets/other/Squiggle-Script-Regular.ttf" id="2_imvie"]
 [ext_resource type="Texture2D" uid="uid://db13cof0u8wpe" path="res://assets/cats/orange-cat.png" id="3_2o76q"]
 [ext_resource type="Theme" uid="uid://brre377cdyd15" path="res://assets/other/defaultui.tres" id="3_6bivr"]
+[ext_resource type="Texture2D" uid="uid://v0lruvi1mv4a" path="res://assets/cats/greycat.png" id="6_ng0o5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_stm8k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_2o76q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ng0o5")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Node2D" type="Node2D" unique_id=644270018]
 
@@ -65,11 +80,12 @@ offset_bottom = 440.0
 theme_override_font_sizes/font_size = 1
 text = "Play"
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=721685661]
+[node name="catSprite" type="AnimatedSprite2D" parent="." unique_id=735117002]
+unique_name_in_owner = true
 texture_filter = 1
 position = Vector2(109, 420)
 scale = Vector2(6, 6)
-texture = ExtResource("3_2o76q")
+sprite_frames = SubResource("SpriteFrames_stm8k")
 
 [connection signal="pressed" from="playButton" to="playButton" method="_on_playbutton_pressed"]
 [connection signal="pressed" from="settingsButton" to="settingsButton" method="_on_settings_pressed"]

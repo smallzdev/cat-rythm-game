@@ -2,6 +2,13 @@
 
 [ext_resource type="FontFile" uid="uid://rui08eb4wcfa" path="res://assets/other/Squiggle-Script-Regular.ttf" id="1_w0hm4"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j3pc0"]
+bg_color = Color(0.6337567, 0.6337568, 0.6337567, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ng0o5"]
 bg_color = Color(0.8205792, 0.5859989, 0.79803574, 1)
 corner_radius_top_left = 25
@@ -44,6 +51,7 @@ corner_radius_bottom_left = 20
 [resource]
 Button/font_sizes/font_size = 42
 Button/fonts/font = ExtResource("1_w0hm4")
+Button/styles/disabled = SubResource("StyleBoxFlat_j3pc0")
 Button/styles/hover = SubResource("StyleBoxFlat_ng0o5")
 Button/styles/normal = SubResource("StyleBoxFlat_imvie")
 Button/styles/pressed = SubResource("StyleBoxFlat_lm8n6")
