@@ -43,7 +43,7 @@ horizontal_alignment = 1
 offset_left = 424.0
 offset_top = 159.0
 offset_right = 810.0
-offset_bottom = 236.0
+offset_bottom = 224.0
 theme = ExtResource("3_6bivr")
 theme_override_font_sizes/font_size = 50
 text = "Play"
@@ -51,9 +51,9 @@ script = ExtResource("1_xqga4")
 
 [node name="settingsButton" type="Button" parent="." unique_id=786507274]
 offset_left = 424.0
-offset_top = 271.0
+offset_top = 261.0
 offset_right = 810.0
-offset_bottom = 348.0
+offset_bottom = 326.0
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme = ExtResource("3_6bivr")
@@ -63,12 +63,22 @@ script = ExtResource("1_xqga4")
 
 [node name="creditsButton" type="Button" parent="." unique_id=552018250]
 offset_left = 424.0
-offset_top = 383.0
+offset_top = 373.0
 offset_right = 810.0
-offset_bottom = 460.0
+offset_bottom = 438.0
 theme = ExtResource("3_6bivr")
 theme_override_font_sizes/font_size = 50
 text = "Credits"
+script = ExtResource("1_xqga4")
+
+[node name="songButton" type="Button" parent="." unique_id=1363996826]
+offset_left = 424.0
+offset_top = 486.0
+offset_right = 810.0
+offset_bottom = 551.0
+theme = ExtResource("3_6bivr")
+theme_override_font_sizes/font_size = 50
+text = "Change Song"
 script = ExtResource("1_xqga4")
 
 [node name="buttonspacingmeasure" type="Button" parent="." unique_id=752026903]
@@ -90,3 +100,4 @@ sprite_frames = SubResource("SpriteFrames_stm8k")
 [connection signal="pressed" from="playButton" to="playButton" method="_on_playbutton_pressed"]
 [connection signal="pressed" from="settingsButton" to="settingsButton" method="_on_settings_pressed"]
 [connection signal="pressed" from="creditsButton" to="creditsButton" method="_on_credits_button_pressed"]
+[connection signal="pressed" from="songButton" to="songButton" method="_on_songbutton_pressed"]

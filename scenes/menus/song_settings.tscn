@@ -36,6 +36,7 @@ text = "Song Settings"
 horizontal_alignment = 1
 
 [node name="bitbeatButton" type="Button" parent="." unique_id=44343851]
+unique_name_in_owner = true
 offset_left = 316.0
 offset_top = 190.0
 offset_right = 624.0
@@ -48,6 +49,7 @@ text = "Bit Beat
 script = ExtResource("4_aitfj")
 
 [node name="mountainButton" type="Button" parent="." unique_id=1594947701]
+unique_name_in_owner = true
 offset_left = 709.0
 offset_top = 190.0
 offset_right = 1017.0

@@ -23,7 +23,11 @@ func songDisplayUpdate():
 	print("Song updated")
 	if Global.songID == 1:
 		songDisplay.text = "Current Song: Bit Beat"
+		%bitbeatButton.disabled = true
+		%mountainButton.disabled = false
 	elif Global.songID == 2:
 		songDisplay.text = "Current Song: Mountain King"
+		%bitbeatButton.disabled = false
+		%mountainButton.disabled = true
 	else:
 		songDisplay.text = "Current Song: Error, song not found."

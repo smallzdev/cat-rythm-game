@@ -65,7 +65,7 @@ theme_override_font_sizes/font_size = 42
 text = "Font"
 script = ExtResource("4_44wmd")
 
-[node name="tutorialButton" type="Button" parent="." unique_id=939151047]
+[node name="portfolioButton" type="Button" parent="." unique_id=939151047]
 offset_left = 757.0
 offset_top = 432.0
 offset_right = 971.0
@@ -90,5 +90,5 @@ script = ExtResource("3_b2mra")
 
 [connection signal="pressed" from="githubButton" to="githubButton" method="_on_github_button_pressed"]
 [connection signal="pressed" from="fontButton" to="fontButton" method="_on_font_button_pressed"]
-[connection signal="pressed" from="tutorialButton" to="tutorialButton" method="_on_tutorial_button_pressed"]
+[connection signal="pressed" from="portfolioButton" to="portfolioButton" method="_on_tutorial_button_pressed"]
 [connection signal="pressed" from="backButton" to="backButton" method="_on_canceldeletion_pressed"]

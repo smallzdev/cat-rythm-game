@@ -72,10 +72,10 @@ step = 0.1
 script = ExtResource("4_swl1s")
 
 [node name="resetButton" type="Button" parent="." unique_id=1822699477]
-offset_left = 486.0
-offset_top = 525.0
-offset_right = 794.0
-offset_bottom = 570.0
+offset_left = 620.0
+offset_top = 519.0
+offset_right = 928.0
+offset_bottom = 564.0
 theme = ExtResource("3_d8vgy")
 theme_override_fonts/font = ExtResource("2_v4co7")
 theme_override_font_sizes/font_size = 42
@@ -83,10 +83,10 @@ text = "RESET ALL DATA"
 script = ExtResource("4_g2810")
 
 [node name="songsettingsButton" type="Button" parent="." unique_id=1329871269]
-offset_left = 546.0
-offset_top = 260.0
-offset_right = 843.0
-offset_bottom = 305.0
+offset_left = 301.0
+offset_top = 519.0
+offset_right = 598.0
+offset_bottom = 564.0
 theme = ExtResource("3_d8vgy")
 theme_override_fonts/font = ExtResource("2_v4co7")
 theme_override_font_sizes/font_size = 42
@@ -94,9 +94,9 @@ text = "Song Settings"
 script = ExtResource("4_g2810")
 
 [node name="gingerAppearanceButton" type="Button" parent="." unique_id=197953597]
-offset_left = 544.0
+offset_left = 549.0
 offset_top = 192.0
-offset_right = 729.0
+offset_right = 734.0
 offset_bottom = 237.0
 theme = ExtResource("3_d8vgy")
 theme_override_fonts/font = ExtResource("2_v4co7")
@@ -105,9 +105,9 @@ text = "Ginger"
 script = ExtResource("4_g2810")
 
 [node name="greyAppearanceButton" type="Button" parent="." unique_id=1729052102]
-offset_left = 800.0
+offset_left = 783.0
 offset_top = 192.0
-offset_right = 985.0
+offset_right = 968.0
 offset_bottom = 237.0
 theme = ExtResource("3_d8vgy")
 theme_override_fonts/font = ExtResource("2_v4co7")
