@@ -150,9 +150,13 @@ func _draw() -> void:
 			draw_line(judge_start, judge_end, Color.BLACK)
 	for i in 4:
 		for note in notes[i]:
-			var y = 620 + 100 * ($conductorBitBeat.beat - note)
+			var y = null
+			if Global.songID == 1:
+				y = 620 + 100 * ($conductorBitBeat.beat - note)
 			if Global.songID == 2:
 				y = 620 + 100 * ($conductorMountainKing.beat - note)
+			if y < -10:
+				break
 			var start = Vector2(100 * i + 200, y)
 			var end = Vector2(100 * (i+1) + 200, y)
 			draw_line(start, end, Color.BLACK, 5)
