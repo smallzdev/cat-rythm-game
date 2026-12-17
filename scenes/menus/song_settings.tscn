@@ -25,6 +25,17 @@ theme_override_fonts/font = ExtResource("2_0jfi0")
 theme_override_font_sizes/font_size = 52
 text = "Current Song: Error"
 
+[node name="biscuitsLabel" type="Label" parent="backgroundTexture" unique_id=151255747]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 473.13434
+offset_top = 129.85074
+offset_right = 1480.597
+offset_bottom = 181.85074
+theme_override_fonts/font = ExtResource("2_0jfi0")
+theme_override_font_sizes/font_size = 52
+text = "Biscuits: Error"
+
 [node name="menuTitleLabel" type="Label" parent="." unique_id=1920494523]
 offset_left = 2.0
 offset_top = 11.0

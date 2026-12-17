@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://b7em8f43887cn" path="res://scripts/buttons/back_button.gd" id="3_e7wif"]
 [ext_resource type="Script" uid="uid://dh75i2skyuef2" path="res://scripts/buttons/settings_buttons.gd" id="4_g2810"]
 [ext_resource type="Script" uid="uid://bxlfe2uuj06wj" path="res://scripts/volume.gd" id="4_swl1s"]
+[ext_resource type="Texture2D" uid="uid://81gaxq275cfo" path="res://assets/images/warning.png" id="8_d8rlf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4gxgr"]
 bg_color = Color(0.5239031, 0.59339577, 0.8028884, 1)
@@ -115,6 +116,15 @@ theme_override_font_sizes/font_size = 42
 text = "Grey"
 script = ExtResource("4_g2810")
 
+[node name="appearanceSettingLabel" type="Label" parent="." unique_id=500842739]
+offset_left = 285.0
+offset_top = 196.0
+offset_right = 530.0
+offset_bottom = 234.0
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 38
+text = "Cat Appearance:"
+
 [node name="confirmPannel" type="Panel" parent="." unique_id=1534992406]
 unique_name_in_owner = true
 visible = false
@@ -171,14 +181,23 @@ theme_override_font_sizes/font_size = 38
 text = "Confirm"
 script = ExtResource("2_erjg3")
 
-[node name="appearanceSettingLabel" type="Label" parent="." unique_id=500842739]
-offset_left = 285.0
-offset_top = 196.0
-offset_right = 530.0
-offset_bottom = 234.0
-theme_override_fonts/font = ExtResource("2_v4co7")
-theme_override_font_sizes/font_size = 38
-text = "Cat Appearance:"
+[node name="warningSymbol1" type="TextureRect" parent="confirmPannel" unique_id=204936590]
+layout_mode = 0
+offset_left = 88.99999
+offset_top = -5.0
+offset_right = 2089.0
+offset_bottom = 1995.0
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("8_d8rlf")
+
+[node name="warningSymbol2" type="TextureRect" parent="confirmPannel" unique_id=212131622]
+layout_mode = 0
+offset_left = 519.0
+offset_top = -6.0
+offset_right = 2519.0
+offset_bottom = 1994.0
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("8_d8rlf")
 
 [connection signal="pressed" from="backButton" to="backButton" method="_on_canceldeletion_pressed"]
 [connection signal="value_changed" from="volumeSlider" to="volumeSlider" method="_on_volume_changed"]

@@ -2,6 +2,7 @@ extends Button
 
 # song display label
 @onready var songDisplay = %songLabel
+@onready var biscuitsLabel = %biscuitsLabel
 
 func _ready() -> void:
 	songDisplayUpdate()
@@ -20,6 +21,9 @@ func _on_mountainking_pressed() -> void:
 
 # updates the label displaying current song name
 func songDisplayUpdate():
+	# biscuits ammount label 
+	biscuitsLabel.text = str(Global.biscuits)
+	# rest of song updating:
 	print("Song updated")
 	if Global.songID == 1:
 		songDisplay.text = "Current Song: Bit Beat"

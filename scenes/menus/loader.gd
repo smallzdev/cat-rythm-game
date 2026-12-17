@@ -18,7 +18,11 @@ func _process(delta: float) -> void:
 			var percentage = progress[0] * 100
 			progressBar.value = percentage
 		ResourceLoader.THREAD_LOAD_LOADED:
-			var scene = ResourceLoader.load_threaded_get("res://scenes/menus/main_game.tscn")
-			get_tree().change_scene_to_packed(scene)
+			set_process(false)
+			await get_tree().process_frame
+			var scene = ResourceLoader.load_threaded_get("res://scenes/menus/main_game.tscn").instantiate()
+			get_tree().root.add_child(scene)
+			get_tree().current_scene = scene
+			queue_free()
 		ResourceLoader.THREAD_LOAD_FAILED:
 			errorLabel.visible = true
