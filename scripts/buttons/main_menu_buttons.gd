@@ -2,6 +2,7 @@ extends Button
 
 func _ready() -> void:
 	%catSprite.frame = Global.catAppearance
+	%catSprite.animation = Global.style
 
 # main play button
 func _on_playbutton_pressed() -> void:

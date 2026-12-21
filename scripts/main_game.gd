@@ -14,6 +14,9 @@ var notes = [
 
 var finishPannelShown = false
 
+# to keep track of how many biscuits are earnt each round
+var biscuitsEarntInRound = null
+
 # the art drawing thing that basically makes the lanes
 # and beats :D
 func _draw() -> void:
@@ -42,14 +45,15 @@ func _draw() -> void:
 			draw_line(start, end, Color.BLACK, 5)
 
 func _ready() -> void:
-	var progressBar = $confirmPannel/Node2D/ProgressBar
+	var progressBar = %ProgressBar
 	for i in range(98):
 		await get_tree().create_timer(0.01).timeout
 		progressBar.value += 1
 	await get_tree().create_timer(0.1).timeout
 	# cat appearance
-	progressBar.value += 1
+	%catSprite.animation = "idle " + Global.style
 	%catSprite.frame = Global.catAppearance
+	progressBar.value += 1
 	if Global.songID == 1:
 		%HSLabel.text = str(Global.highScore1)
 	# custom notes for song 2
@@ -64,7 +68,7 @@ func _ready() -> void:
 	await on_loaded()
 	progressBar.value += 1
 	await get_tree().create_timer(0.1).timeout
-	%confirmPannel.visible = false
+	%loadingPannel.visible = false
 	
 func on_loaded():
 	if Global.songID == 1:
@@ -96,7 +100,7 @@ func _process(delta: float) -> void:
 	if songfinished and notes[1].is_empty() and notes[2].is_empty() and notes[3].is_empty() and notes[0].is_empty() and finishPannelShown == false:
 		finishPannelShown = true
 		%songCompletedPannel.visible = true
-		%scoreLabel.text = str(score)
+		%scoreLabel.text = "Score: " + str(score)
 		if Global.songID == 1 and score > Global.highScore1:
 			# if score is higher than hs, itwrites
 			# current score to high score
@@ -113,20 +117,25 @@ func _process(delta: float) -> void:
 				%gradeText.text = "A"
 				%gradeBackground.animation = "A"
 				Global.biscuits += 10
+				biscuitsEarntInRound = 10
 			elif score < 250 and score > 195:
 				%gradeText.text = "B"
 				%gradeBackground.animation = "B"
 				Global.biscuits += 7
+				biscuitsEarntInRound = 7
 			elif score < 195 and score > 120:
 				%gradeText.text = "C"
 				%gradeBackground.animation = "C"
 				Global.biscuits += 5
+				biscuitsEarntInRound = 5
 			elif score < 120 and score > 70:
 				%gradeText.text = "D"
 				%gradeBackground.animation = "D"
+				biscuitsEarntInRound = 0
 			elif score < 70:
 				%gradeText.text = "E"
 				%gradeBackground.animation = "E"
+				biscuitsEarntInRound = 0
 				
 		elif Global.songID == 2:
 			# song name finishing pannel
@@ -137,23 +146,29 @@ func _process(delta: float) -> void:
 				%gradeText.text = "A"
 				%gradeBackground.animation = "A"
 				Global.biscuits += 15
+				biscuitsEarntInRound = 15
 			elif score < 350 and score > 250:
 				%gradeText.text = "B"
 				%gradeBackground.animation = "B"
 				Global.biscuits += 10
+				biscuitsEarntInRound = 10
 			elif score < 250 and score > 180:
 				%gradeText.text = "C"
 				%gradeBackground.animation = "C"
 				Global.biscuits += 7
+				biscuitsEarntInRound = 7
 			elif score < 180 and score > 100:
 				%gradeText.text = "D"
 				%gradeBackground.animation = "D"
+				biscuitsEarntInRound = 0
 			elif score < 100:
 				%gradeText.text = "E"
 				%gradeBackground.animation = "E"
-			%HSLabel.text = str(Global.highScore1)
+				biscuitsEarntInRound = 0
+		%HSLabel.text = "High Score: " + str(Global.highScore1)
+		%biscuitsLabel.text = "+ Biscuits: " + str(biscuitsEarntInRound)
 				
-		elif Global.songID == 2 and score > Global.highScore2:
+		if Global.songID == 2 and score > Global.highScore2:
 			Global.highScore2 = score
 			
 	queue_redraw()

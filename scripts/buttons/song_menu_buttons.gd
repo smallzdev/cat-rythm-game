@@ -22,7 +22,7 @@ func _on_mountainking_pressed() -> void:
 # updates the label displaying current song name
 func songDisplayUpdate():
 	# biscuits ammount label 
-	biscuitsLabel.text = str(Global.biscuits)
+	biscuitsLabel.text = "Biscuits: " + str(Global.biscuits)
 	# rest of song updating:
 	print("Song updated")
 	if Global.songID == 1:

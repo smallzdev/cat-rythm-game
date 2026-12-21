@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://db13cof0u8wpe" path="res://assets/cats/orange-cat.png" id="3_2o76q"]
 [ext_resource type="Theme" uid="uid://brre377cdyd15" path="res://assets/other/defaultui.tres" id="3_6bivr"]
 [ext_resource type="Texture2D" uid="uid://v0lruvi1mv4a" path="res://assets/cats/greycat.png" id="6_ng0o5"]
+[ext_resource type="Texture2D" uid="uid://dw4qqy7bckmtf" path="res://assets/cats/orange-sketchcat.png" id="7_1hnlc"]
+[ext_resource type="Texture2D" uid="uid://lugcuejtaw2k" path="res://assets/cats/grey-sketchcat.png" id="8_50h1w"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_stm8k"]
 animations = [{
@@ -17,7 +19,18 @@ animations = [{
 "texture": ExtResource("6_ng0o5")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"pixel",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_1hnlc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_50h1w")
+}],
+"loop": 1,
+"name": &"sketch",
 "speed": 5.0
 }]
 
@@ -96,6 +109,7 @@ texture_filter = 1
 position = Vector2(109, 420)
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_stm8k")
+animation = &"pixel"
 
 [connection signal="pressed" from="playButton" to="playButton" method="_on_playbutton_pressed"]
 [connection signal="pressed" from="settingsButton" to="settingsButton" method="_on_settings_pressed"]

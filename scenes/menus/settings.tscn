@@ -53,9 +53,9 @@ script = ExtResource("3_e7wif")
 
 [node name="volumeLabel" type="Label" parent="." unique_id=1197926554]
 unique_name_in_owner = true
-offset_left = 315.0
+offset_left = 305.0
 offset_top = 129.0
-offset_right = 542.0
+offset_right = 532.0
 offset_bottom = 176.0
 theme_override_fonts/font = ExtResource("2_v4co7")
 theme_override_font_sizes/font_size = 38
@@ -63,9 +63,9 @@ text = "Volume: Error"
 
 [node name="volumeSlider" type="HSlider" parent="." unique_id=278774498]
 unique_name_in_owner = true
-offset_left = 585.0
+offset_left = 555.0
 offset_top = 137.0
-offset_right = 932.0
+offset_right = 902.0
 offset_bottom = 164.0
 theme = ExtResource("3_d8vgy")
 max_value = 1.0
@@ -116,14 +116,55 @@ theme_override_font_sizes/font_size = 42
 text = "Grey"
 script = ExtResource("4_g2810")
 
+[node name="pixelStyleButton" type="Button" parent="." unique_id=1795994824]
+offset_left = 548.0
+offset_top = 262.0
+offset_right = 733.0
+offset_bottom = 307.0
+theme = ExtResource("3_d8vgy")
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 42
+text = "Pixel"
+script = ExtResource("4_g2810")
+
+[node name="sketchStyleButton" type="Button" parent="." unique_id=2098716597]
+offset_left = 783.0
+offset_top = 262.0
+offset_right = 968.0
+offset_bottom = 307.0
+theme = ExtResource("3_d8vgy")
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 42
+text = "Sketch"
+script = ExtResource("2_erjg3")
+
 [node name="appearanceSettingLabel" type="Label" parent="." unique_id=500842739]
-offset_left = 285.0
-offset_top = 196.0
-offset_right = 530.0
-offset_bottom = 234.0
+offset_left = 306.0
+offset_top = 195.0
+offset_right = 551.0
+offset_bottom = 233.0
 theme_override_fonts/font = ExtResource("2_v4co7")
 theme_override_font_sizes/font_size = 38
-text = "Cat Appearance:"
+text = "Cat Colour:"
+
+[node name="catStyleLabel" type="Label" parent="." unique_id=423579582]
+offset_left = 305.0
+offset_top = 261.0
+offset_right = 550.0
+offset_bottom = 299.0
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 38
+text = "Cat Style:"
+
+[node name="biscuitsLabel" type="Label" parent="." unique_id=579626933]
+unique_name_in_owner = true
+offset_left = 973.0
+offset_top = 20.0
+offset_right = 1218.0
+offset_bottom = 58.0
+theme_override_fonts/font = ExtResource("2_v4co7")
+theme_override_font_sizes/font_size = 38
+text = "Biscuits:"
 
 [node name="confirmPannel" type="Panel" parent="." unique_id=1534992406]
 unique_name_in_owner = true
@@ -135,7 +176,8 @@ offset_bottom = 465.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_4gxgr")
 
-[node name="gameTitleLabel" type="Label" parent="confirmPannel" unique_id=656032186]
+[node name="panelTitle" type="Label" parent="confirmPannel" unique_id=656032186]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 2.0
 offset_top = 11.0
@@ -147,6 +189,7 @@ text = "Confirm Deletion?"
 horizontal_alignment = 1
 
 [node name="yapyapText" type="Label" parent="confirmPannel" unique_id=143202733]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 1.0
 offset_top = 62.0
@@ -154,10 +197,9 @@ offset_right = 683.0
 offset_bottom = 137.0
 theme_override_fonts/font = ExtResource("2_v4co7")
 theme_override_font_sizes/font_size = 19
-text = "Warning: This will reset your high score, and any other data you have. It will be like
-starting back at the begging again. Please click 'confirm' to procceed with the deletion,
-and 'cancel' to cancel the deletion. If you're not sure, please click 'cancel'."
+text = "Warning: This will reset your high score, and any other data you have. It will be like starting back at the begging again. Please click 'confirm' to procceed with the deletion, and 'cancel' to cancel the deletion. If you're not sure, please click 'cancel'."
 horizontal_alignment = 1
+autowrap_mode = 2
 
 [node name="cancelDelete" type="Button" parent="confirmPannel" unique_id=60932761]
 layout_mode = 0
@@ -205,5 +247,6 @@ texture = ExtResource("8_d8rlf")
 [connection signal="pressed" from="songsettingsButton" to="songsettingsButton" method="_on_songsettings_pressed"]
 [connection signal="pressed" from="gingerAppearanceButton" to="gingerAppearanceButton" method="_on_ginger_appearance_button_pressed"]
 [connection signal="pressed" from="greyAppearanceButton" to="greyAppearanceButton" method="_on_grey_appearance_button_pressed"]
+[connection signal="pressed" from="sketchStyleButton" to="sketchStyleButton" method="_on_sketch_style_button_pressed"]
 [connection signal="pressed" from="confirmPannel/cancelDelete" to="confirmPannel/cancelDelete" method="_on_canceldeletion_pressed"]
 [connection signal="pressed" from="confirmPannel/confirmDelete" to="confirmPannel/confirmDelete" method="_on_confirmdelete_pressed"]

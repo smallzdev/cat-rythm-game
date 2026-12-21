@@ -1,10 +1,17 @@
 # Cat Rythm Game 🐱
 A fun cat rythm game made by Smallz :)
 
-Play it here: [Not released yet, coming soon]
+**Play it here:**
+Note: I reccomend using the app, since the browser is really laggy for some reason. I'm working on and hopefully should have a fix soon ;)
+
+MacOS: (coming soon)
+Windows: (coming soon)
+Browser: https://smallzdev.itch.io/cat-rhythm-game
 
 ## About 😁
 It's a rythm game where you need to click the arrow at the right time. It also has cats in it, so yea :D
+
+I made it as part of Hackclub(hackclub.com)! I reccomend you go check it out :D
 
 It's taking me a while to make actually, however it's fun to do.
 
@@ -17,6 +24,9 @@ It's taking me a while to make actually, however it's fun to do.
 6. A letter grading system for stats, ranging from A-E.
 7. Custom font that I made myself.
 8. Custom art that I made, such as every menu background.
+9. Support for PC, Mobile, and Controller!
+10. A custom currency called biscuits, that you gain from finishing songs. It varies depending on how well you went.
+11. Loading screen to optimise performance.
 
 ## Controlls (PC) 💻
 1, W, Up -> Up Arrow
@@ -42,5 +52,18 @@ When you're in the actual game, simply just tap on the square beneath the line w
 ## Licence 🪪
 All rights reserve to the owner (@smallzdev on github) 2026. You are currently not allowed to sell, modify, or redistribute this. However, a new licence may be created, so stay tuned.
 
+## Credits
+I (smallzdev), made all the assets including the font for this project, as well as scripting, and everything else. However, I didn't create the Bit Beat or Mountain King songs.
+
+**Other Assets**
+
+Font - As I stated before, I made a custom font for this game called 'Squiggle Script'. To see the licence information and how to download it, go to the official github found here(need this)
+
+**Songs and their licences**
+
+For the song 'Mountain king', that's actually 'In The Hall of the Mountain King', which is in the public domain and it can be found here(https://commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg).
+
+For bitbeat, it can be found here(https://github.com/jollyroger182/rhythm-tutorial-godot/blob/main/16-Bit%20Beat%20Em%20All%20_Clement%20Panchout.wav). The licence is unclear, however it gave permission for me to use it in the Hackclub Shredder tutorial(https://shredder.hackclub.com/dashboard?guide=godot%2Fconductor).
+
 ## AI Declaration 🤖
-I have used AI for minor debugging throughout this project so far.
+I have used AI for minor debugging throughout this project so far. Andddd that's it!
