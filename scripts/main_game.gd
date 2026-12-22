@@ -51,9 +51,16 @@ func _ready() -> void:
 		progressBar.value += 1
 	await get_tree().create_timer(0.1).timeout
 	# cat appearance
-	%catSprite.animation = "idle " + Global.style
-	%catSprite.frame = Global.catAppearance
+	var catSprite = %catSprite
+	catSprite.animation = "idle " + Global.style
+	if Global.style == "sketch":
+		catSprite.scale = Vector2(0.25, 0.25)
+	else:
+		catSprite.scale = Vector2(12, 12)
+	catSprite.frame = Global.catAppearance
 	progressBar.value += 1
+	
+	# HS Label
 	if Global.songID == 1:
 		%HSLabel.text = str(Global.highScore1)
 	# custom notes for song 2
@@ -252,3 +259,25 @@ func _on_touch3_pressed() -> void:
 	_handle_note_press(2)
 func _on_touch4_pressed() -> void:
 	_handle_note_press(3)
+
+@onready var pausePannel = %pausePannel
+
+func _on_pause_button_pressed() -> void:
+	if Global.songID == 1:
+		$conductorBitBeat.stream_paused = true
+	elif Global.songID == 2:
+		$conductorMountainKing.stream_paused = true
+	pausePannel.visible = true
+
+func _on_play_button_pressed() -> void:
+	if Global.songID == 1:
+		$conductorBitBeat.stream_paused = false
+	elif Global.songID == 2:
+		$conductorMountainKing.stream_paused = false
+	pausePannel.visible = false
+
+func _on_restart_button_pressed() -> void:
+	get_tree().reload_current_scene()
+
+func _on_menu_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/menus/main_menu.tscn")

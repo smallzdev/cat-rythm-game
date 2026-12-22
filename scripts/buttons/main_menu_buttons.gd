@@ -1,8 +1,13 @@
 extends Button
 
 func _ready() -> void:
-	%catSprite.frame = Global.catAppearance
-	%catSprite.animation = Global.style
+	var catSprite = %catSprite
+	catSprite.frame = Global.catAppearance
+	catSprite.animation = Global.style
+	if Global.style == "sketch":
+		catSprite.scale = Vector2(0.8, 0.8)
+	else:
+		catSprite.scale = Vector2(6, 6)
 
 # main play button
 func _on_playbutton_pressed() -> void:

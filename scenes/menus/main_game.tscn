@@ -20,6 +20,9 @@
 [ext_resource type="Texture2D" uid="uid://40t7yto4h3su" path="res://assets/images/GradeBackgrounds/redbackground.png" id="13_835ov"]
 [ext_resource type="Script" uid="uid://nac717edqere" path="res://scripts/buttons/finish_pannel_buttons.gd" id="14_w2tlr"]
 [ext_resource type="Texture2D" uid="uid://bofsxy1h4wmpl" path="res://assets/images/othermenubackground.png" id="18_p5odr"]
+[ext_resource type="Texture2D" uid="uid://duar87fbqhf24" path="res://assets/images/playButton.png" id="22_dpycy"]
+[ext_resource type="Texture2D" uid="uid://81gaxq275cfo" path="res://assets/images/warning.png" id="22_s3x3b"]
+[ext_resource type="Texture2D" uid="uid://d2d4k1i75b7hq" path="res://assets/images/pausebutton.png" id="23_3refn"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_stm8k"]
 animations = [{
@@ -120,6 +123,18 @@ animations = [{
 "name": &"E",
 "speed": 5.0
 }]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dpycy"]
+bg_color = Color(0.5239031, 0.59339577, 0.8028884, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mngm2"]
 bg_color = Color(0.5239031, 0.59339577, 0.8028884, 1)
@@ -358,6 +373,96 @@ offset_top = 614.0
 offset_right = 599.0
 offset_bottom = 722.0
 
+[node name="pausePannel" type="Panel" parent="." unique_id=1335655980]
+unique_name_in_owner = true
+visible = false
+offset_left = 297.0
+offset_top = 156.0
+offset_right = 987.0
+offset_bottom = 485.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dpycy")
+
+[node name="panelTitle" type="Label" parent="pausePannel" unique_id=2138583037]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 2.0
+offset_top = 11.0
+offset_right = 684.0
+offset_bottom = 62.0
+theme_override_fonts/font = ExtResource("6_iwt2b")
+theme_override_font_sizes/font_size = 50
+text = "Game Paused"
+horizontal_alignment = 1
+
+[node name="yapyapText" type="Label" parent="pausePannel" unique_id=918065262]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1.0
+offset_top = 62.0
+offset_right = 683.0
+offset_bottom = 137.0
+theme_override_fonts/font = ExtResource("6_iwt2b")
+theme_override_font_sizes/font_size = 19
+text = "The game is currently paused, to continue please click the play button bellow. If you wish to reset or return to home, click the according button below :D"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="restartButton" type="Button" parent="pausePannel" unique_id=453208855]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 136.0
+offset_right = 277.0
+offset_bottom = 188.0
+theme = ExtResource("6_15psp")
+theme_override_font_sizes/font_size = 42
+text = "Restart"
+
+[node name="menuButton" type="Button" parent="pausePannel" unique_id=519807930]
+layout_mode = 0
+offset_left = 411.0
+offset_top = 134.0
+offset_right = 568.0
+offset_bottom = 186.0
+theme = ExtResource("6_15psp")
+theme_override_font_sizes/font_size = 38
+text = "Menu"
+
+[node name="warningSymbol1" type="TextureRect" parent="pausePannel" unique_id=148525590]
+layout_mode = 0
+offset_left = 88.99999
+offset_top = -5.0
+offset_right = 2089.0
+offset_bottom = 1995.0
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("22_s3x3b")
+
+[node name="warningSymbol2" type="TextureRect" parent="pausePannel" unique_id=1234790363]
+layout_mode = 0
+offset_left = 519.0
+offset_top = -6.0
+offset_right = 2519.0
+offset_bottom = 1994.0
+scale = Vector2(0.04, 0.04)
+texture = ExtResource("22_s3x3b")
+
+[node name="playButton" type="TextureButton" parent="pausePannel" unique_id=579921321]
+layout_mode = 0
+offset_left = 301.0
+offset_top = 199.0
+offset_right = 813.0
+offset_bottom = 711.0
+scale = Vector2(0.15, 0.15)
+texture_normal = ExtResource("22_dpycy")
+
+[node name="pauseButton" type="TextureButton" parent="." unique_id=261632837]
+offset_left = 1038.0
+offset_top = 1.0
+offset_right = 1550.0
+offset_bottom = 513.0
+scale = Vector2(0.15, 0.15)
+texture_normal = ExtResource("23_3refn")
+
 [node name="loadingPannel" type="Panel" parent="." unique_id=209487564]
 unique_name_in_owner = true
 offset_left = -1.0
@@ -431,3 +536,7 @@ text = "Error, failed to load. Please restart the game / browser"
 [connection signal="pressed" from="touch2" to="." method="_on_touch_2_pressed"]
 [connection signal="pressed" from="touch3" to="." method="_on_touch3_pressed"]
 [connection signal="pressed" from="touch4" to="." method="_on_touch4_pressed"]
+[connection signal="pressed" from="pausePannel/restartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="pausePannel/menuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="pausePannel/playButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="pauseButton" to="." method="_on_pause_button_pressed"]

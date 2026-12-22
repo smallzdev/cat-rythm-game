@@ -87,9 +87,9 @@ script = ExtResource("5_jceah")
 [node name="HS1Label" type="Label" parent="." unique_id=1924933289]
 unique_name_in_owner = true
 offset_left = 322.0
-offset_top = 276.0
+offset_top = 279.0
 offset_right = 535.0
-offset_bottom = 311.0
+offset_bottom = 314.0
 theme_override_fonts/font = ExtResource("2_0jfi0")
 theme_override_font_sizes/font_size = 34
 text = "High Score: N/A"
@@ -97,9 +97,9 @@ text = "High Score: N/A"
 [node name="HS2Label" type="Label" parent="." unique_id=50038976]
 unique_name_in_owner = true
 offset_left = 713.0
-offset_top = 276.0
+offset_top = 279.0
 offset_right = 926.0
-offset_bottom = 311.0
+offset_bottom = 314.0
 theme_override_fonts/font = ExtResource("2_0jfi0")
 theme_override_font_sizes/font_size = 34
 text = "High Score: N/A"

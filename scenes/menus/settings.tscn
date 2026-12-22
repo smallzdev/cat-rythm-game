@@ -117,6 +117,7 @@ text = "Grey"
 script = ExtResource("4_g2810")
 
 [node name="pixelStyleButton" type="Button" parent="." unique_id=1795994824]
+unique_name_in_owner = true
 offset_left = 548.0
 offset_top = 262.0
 offset_right = 733.0
@@ -247,6 +248,7 @@ texture = ExtResource("8_d8rlf")
 [connection signal="pressed" from="songsettingsButton" to="songsettingsButton" method="_on_songsettings_pressed"]
 [connection signal="pressed" from="gingerAppearanceButton" to="gingerAppearanceButton" method="_on_ginger_appearance_button_pressed"]
 [connection signal="pressed" from="greyAppearanceButton" to="greyAppearanceButton" method="_on_grey_appearance_button_pressed"]
+[connection signal="pressed" from="pixelStyleButton" to="pixelStyleButton" method="_on_pixel_style_button_pressed"]
 [connection signal="pressed" from="sketchStyleButton" to="sketchStyleButton" method="_on_sketch_style_button_pressed"]
 [connection signal="pressed" from="confirmPannel/cancelDelete" to="confirmPannel/cancelDelete" method="_on_canceldeletion_pressed"]
 [connection signal="pressed" from="confirmPannel/confirmDelete" to="confirmPannel/confirmDelete" method="_on_confirmdelete_pressed"]

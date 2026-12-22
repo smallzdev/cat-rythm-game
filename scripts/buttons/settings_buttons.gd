@@ -5,7 +5,7 @@ extends Button
 # buttons
 @onready var gingerAppearanceB = $"../gingerAppearanceButton"
 @onready var greyAppearanceB = $"../greyAppearanceButton"
-@onready var pixelStyleB = $"../pixelStyleButton"
+@onready var pixelStyleB = %pixelStyleButton
 @onready var sketchStyleB = $"../sketchStyleButton"
 
 
@@ -40,3 +40,8 @@ func _on_grey_appearance_button_pressed() -> void:
 	Global.catAppearance = 1
 	self.disabled = true
 	gingerAppearanceB.disabled = false
+
+func _on_pixel_style_button_pressed() -> void:
+	Global.style = "pixel"
+	self.disabled = true
+	sketchStyleB.disabled = false

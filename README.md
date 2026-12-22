@@ -4,8 +4,8 @@ A fun cat rythm game made by Smallz :)
 **Play it here:**
 Note: I reccomend using the app, since the browser is really laggy for some reason. I'm working on and hopefully should have a fix soon ;)
 
-MacOS: (coming soon)
-Windows: (coming soon)
+MacOS: https://cat-rhythm.smallz.dev/download/MacOS
+Windows: https://cat-rhythm.smallz.dev/download/Windows
 Browser: https://smallzdev.itch.io/cat-rhythm-game
 
 ## About 😁
@@ -15,7 +15,7 @@ I made it as part of Hackclub(hackclub.com)! I reccomend you go check it out :D
 
 It's taking me a while to make actually, however it's fun to do.
 
-## Features
+## Features 🎯
 1. A music game where you need to click buttons on the beat
 2. Change volume in settings
 3. Change songs in settings
@@ -29,10 +29,12 @@ It's taking me a while to make actually, however it's fun to do.
 11. Loading screen to optimise performance.
 
 ## Controlls (PC) 💻
-1, W, Up -> Up Arrow
-2, A, Left -> Left Arrow
-3, S, Down -> Down Arrow
-4, D, Right -> Right Arrow
+
+**Notes**
+1, W, D, Up -> Up Arrow
+2, A, F, Left -> Left Arrow
+3, S, J, Down -> Down Arrow
+4, D, K, Right -> Right Arrow
 
 ## Controlls (Controller) 🎮
 Note: I haven't tested if it works yet, and you will need a mouse to navigate the menus for now.
@@ -42,7 +44,7 @@ Left Stick Left -> Left Arrow
 Left Stick Down -> Down Arrow
 Left Stick Right -> Right Arrow
 
-## Controlls (Mobile / Touchscreen)
+## Controlls (Mobile / Touchscreen) 📱
 Note: Like the controller one, this hasn't been tested yet and it may not work / have bugs. I'll test it very soon though.
 
 To navigate the menus, just click on the buttons / UI. For the volume changing just drag.
@@ -52,7 +54,11 @@ When you're in the actual game, simply just tap on the square beneath the line w
 ## Licence 🪪
 All rights reserve to the owner (@smallzdev on github) 2026. You are currently not allowed to sell, modify, or redistribute this. However, a new licence may be created, so stay tuned.
 
-## Credits
+I give full permission to make media content arround this game, as long as you don't claim to be me or claim to own, work for, develop, or be affiliated with me or the game.
+
+Notice: I do not accept liability or warranty for this game
+
+## Credits 🪙
 I (smallzdev), made all the assets including the font for this project, as well as scripting, and everything else. However, I didn't create the Bit Beat or Mountain King songs.
 
 **Other Assets**
